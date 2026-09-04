@@ -2,55 +2,252 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom carousel styles */
-.project-carousel .carousel .control-arrow {
-  background-color: rgba(0, 0, 0, 0.3);
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
+/* ============================================================
+   DESIGN TOKENS
+   One accent (indigo), one ink, one paper, one hairline.
+   Every colour on the site resolves through these variables —
+   nothing hardcodes a palette shade.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  --background: 40 20% 98%; /* warm paper */
+  --foreground: 222 24% 11%; /* ink */
+
+  --surface: 0 0% 100%;
+  --surface-raised: 40 16% 96%;
+  --hairline: 30 10% 88%;
+
+  --muted: 40 14% 94%;
+  --muted-foreground: 222 10% 40%; /* 6.6:1 on paper */
+
+  --primary: 232 58% 45%; /* 8.0:1 on paper */
+  --primary-foreground: 0 0% 100%;
+  --primary-subtle: 232 58% 45%;
+
+  --secondary: 40 14% 94%;
+  --secondary-foreground: 222 24% 11%;
+
+  --accent: 40 14% 94%;
+  --accent-foreground: 222 24% 11%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 24% 11%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 24% 11%;
+
+  --destructive: 0 65% 44%;
+  --destructive-foreground: 0 0% 100%;
+
+  --success: 152 55% 30%;
+  --success-foreground: 0 0% 100%;
+
+  --border: 30 10% 88%;
+  --input: 30 10% 82%;
+  --ring: 232 58% 45%;
+
+  --chart-1: 232 58% 45%;
+  --chart-2: 190 60% 38%;
+  --chart-3: 32 70% 46%;
+  --chart-4: 152 45% 36%;
+  --chart-5: 280 45% 50%;
+
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 222 24% 11%;
+  --sidebar-primary: 232 58% 45%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 40 14% 94%;
+  --sidebar-accent-foreground: 222 24% 11%;
+  --sidebar-border: 30 10% 88%;
+  --sidebar-ring: 232 58% 45%;
+
+  --radius: 0.5rem;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: 222 20% 7%;
+  --foreground: 220 18% 95%;
+
+  --surface: 222 18% 10%;
+  --surface-raised: 222 16% 13%;
+  --hairline: 220 12% 20%;
+
+  --muted: 222 16% 14%;
+  --muted-foreground: 220 10% 68%; /* 9.2:1 on canvas */
+
+  --primary: 231 90% 78%; /* 9.5:1 on canvas */
+  --primary-foreground: 226 45% 12%;
+  --primary-subtle: 231 90% 78%;
+
+  --secondary: 222 16% 16%;
+  --secondary-foreground: 220 18% 95%;
+
+  --accent: 222 16% 16%;
+  --accent-foreground: 220 18% 95%;
+
+  --card: 222 18% 10%;
+  --card-foreground: 220 18% 95%;
+
+  --popover: 222 18% 11%;
+  --popover-foreground: 220 18% 95%;
+
+  --destructive: 0 70% 64%;
+  --destructive-foreground: 226 45% 12%;
+
+  --success: 152 50% 62%;
+  --success-foreground: 226 45% 12%;
+
+  --border: 220 12% 20%;
+  --input: 220 12% 26%;
+  --ring: 231 90% 78%;
+
+  --chart-1: 231 90% 78%;
+  --chart-2: 190 65% 62%;
+  --chart-3: 32 85% 66%;
+  --chart-4: 152 50% 62%;
+  --chart-5: 280 65% 74%;
+
+  --sidebar-background: 222 18% 10%;
+  --sidebar-foreground: 220 18% 95%;
+  --sidebar-primary: 231 90% 78%;
+  --sidebar-primary-foreground: 226 45% 12%;
+  --sidebar-accent: 222 16% 16%;
+  --sidebar-accent-foreground: 220 18% 95%;
+  --sidebar-border: 220 12% 20%;
+  --sidebar-ring: 231 90% 78%;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Section anchors clear the fixed 64px header. */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* A single, consistent focus treatment across the whole site. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background rounded-sm;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.22);
+    color: hsl(var(--foreground));
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+
+@layer components {
+  /* Small uppercase mono label that opens every section. */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-eyebrow font-medium uppercase text-muted-foreground;
+  }
+
+  /* Vertical rhythm — one value, used by every section. */
+  .section-y {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+
+  /* Editorial measure for body copy. */
+  .measure {
+    max-width: 68ch;
+  }
+
+  /* Text link with an underline that grows from the left on hover. */
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 text-foreground transition-colors hover:text-primary;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-primary transition-transform duration-300;
+  }
+  .link-underline:hover::after {
+    @apply origin-left scale-x-100;
+  }
+
+  /* Barely-there grid used behind the hero only. */
+  .grid-texture {
+    background-image: linear-gradient(
+        to right,
+        hsl(var(--hairline) / 0.55) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, hsl(var(--hairline) / 0.55) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      #000 20%,
+      transparent 78%
+    );
+  }
+}
+
+/* ============================================================
+   PROJECT CAROUSEL — react-responsive-carousel overrides,
+   retoned to the token palette.
+   ============================================================ */
+
+.project-carousel .carousel .control-arrow,
+.project-carousel-dialog .carousel .control-arrow {
+  background-color: hsl(var(--background) / 0.7);
+  backdrop-filter: blur(8px);
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 10px;
+  margin: 0 12px;
+  opacity: 1;
 }
 
-.project-carousel .carousel .control-prev.control-arrow:before {
-  border-right: 8px solid #fff;
+.project-carousel-dialog .carousel .control-prev.control-arrow:before {
+  border-right-color: hsl(var(--foreground));
 }
 
-.project-carousel .carousel .control-next.control-arrow:before {
-  border-left: 8px solid #fff;
-}
-
-.project-carousel .carousel .control-dots {
-  bottom: 0;
-  margin: 0;
-  padding: 5px;
-  background-color: rgba(0, 0, 0, 0.3);
-}
-
-.project-carousel .carousel .control-dots .dot {
-  width: 8px;
-  height: 8px;
-}
-
-.project-carousel .carousel .slide {
-  height: 100%;
-}
-
-/* Dark mode carousel adjustments */
-.dark .project-carousel .carousel .control-arrow {
-  background-color: rgba(255, 255, 255, 0.2);
-}
-
-.dark .project-carousel .carousel .control-dots {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-/* Dialog carousel styles */
-.project-carousel-dialog .carousel .slide img {
-  max-height: 80vh;
-  object-fit: contain;
+.project-carousel-dialog .carousel .control-next.control-arrow:before {
+  border-left-color: hsl(var(--foreground));
 }
 
 .project-carousel-dialog .carousel .control-dots {
@@ -58,40 +255,46 @@
   margin: 10px 0;
 }
 
+.project-carousel-dialog .carousel .control-dots .dot {
+  width: 6px;
+  height: 6px;
+  background: hsl(var(--foreground));
+  box-shadow: none;
+}
+
+.project-carousel-dialog .carousel .slide img {
+  max-height: 80vh;
+  object-fit: contain;
+}
+
 .project-carousel-dialog .carousel .thumb {
-  border: 3px solid transparent;
+  border: 1px solid transparent;
   border-radius: 4px;
-  transition: all 0.3s ease;
+  transition: border-color 0.2s ease;
 }
 
 .project-carousel-dialog .carousel .thumb.selected,
 .project-carousel-dialog .carousel .thumb:hover {
-  border-color: var(--primary);
+  border-color: hsl(var(--primary));
 }
 
-.project-carousel-dialog .carousel .thumbs-wrapper {
-  margin: 10px 0;
-  padding: 10px 0;
-}
+/* ============================================================
+   MOTION
+   Everything animated is opacity/transform only, and all of it
+   is disabled for people who ask for reduced motion.
+   ============================================================ */
 
-.project-carousel-dialog .carousel .thumbs {
-  padding: 0;
-}
-
-/* Enhanced hover effect for desktop */
-@media (min-width: 768px) {
-  .project-card-hover-trigger:hover {
-    transform: scale(1.02);
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  body {
-    @apply font-sans antialiased bg-background text-foreground;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

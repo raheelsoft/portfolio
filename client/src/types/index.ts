@@ -12,8 +12,33 @@ export interface PersonalInfo {
   github: string;
   medium: string;
   profileImage?: string;
+  heroBg?: string;
+  bannerImage?: string;
   resumeLink?: string;
   youtubeVideoUrl?: string;
+  roles?: string[];        // typing animation roles in Hero
+  usersServed?: string;    // e.g. "10K+"
+  projectsShipped?: string; // e.g. "20+"
+  commitment?: string;     // e.g. "100%"
+}
+
+export interface Service {
+  title: string;
+  subtitle: string;
+  description: string;
+  features: string[];
+  timeline: string;
+  cta: string;
+  icon?: string;
+}
+
+export interface Certificate {
+  name: string;
+  issuer: string;
+  date: string;
+  credentialId?: string;
+  credentialUrl?: string;
+  logo?: string;
 }
 
 export interface Jobs {

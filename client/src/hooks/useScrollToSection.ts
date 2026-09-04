@@ -1,42 +1,23 @@
+import { useCallback } from "react";
+
+/**
+ * Smooth-scrolls to a section. Offsetting for the fixed header is handled in
+ * CSS via `scroll-margin-top` on `section[id]`, so this only has to ask the
+ * browser to scroll — no manual offset maths, no synthetic scroll events.
+ */
 export function useScrollToSection() {
-  const scrollToSection = (sectionId: string) => {
+  return useCallback((sectionId: string) => {
     const element = document.getElementById(sectionId);
-    if (element) {
-      // Immediately set the active section for instant navbar highlighting
-      const setActiveSectionEvent = new CustomEvent('set-active-section', {
-        detail: { sectionId }
-      });
-      window.dispatchEvent(setActiveSectionEvent);
-      
-      // Dispatch custom event to indicate programmatic scrolling
-      const programmaticScrollEvent = new CustomEvent('programmatic-scroll');
-      window.dispatchEvent(programmaticScrollEvent);
-      
-      // Add a small delay to ensure the DOM is ready
-      setTimeout(() => {
-        const headerOffset = 100; // Increased offset for better visibility
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition =
-          elementPosition + window.pageYOffset - headerOffset;
+    if (!element) return;
 
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: "smooth",
-        });
-        
-        // Force update active section after scrolling completes with longer delay
-        setTimeout(() => {
-          // Trigger multiple scroll events to ensure detection
-          for (let i = 0; i < 3; i++) {
-            setTimeout(() => {
-              const event = new Event('scroll');
-              window.dispatchEvent(event);
-            }, i * 100);
-          }
-        }, 800); // Increased delay to ensure smooth scroll completes
-      }, 100);
-    }
-  };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element.scrollIntoView({
+      behavior: reduced ? "auto" : "smooth",
+      block: "start",
+    });
 
-  return scrollToSection;
+    // Keep the keyboard in step with the viewport.
+    element.setAttribute("tabindex", "-1");
+    element.focus({ preventScroll: true });
+  }, []);
 }

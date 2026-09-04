@@ -113,8 +113,13 @@ async function fetchPortfolioData(googleSheet) {
           github: row.get("github"),
           medium: row.get("medium"),
           profileImage: row.get("profileImage") || "",
+          heroBg: row.get("heroBg") || "",
           resumeLink: row.get("resumeLink") || "",
           youtubeVideoUrl: row.get("youtubeVideoUrl") || "",
+          roles: row.get("roles")?.split(",").map(r => r.trim()).filter(Boolean) || [],
+          usersServed: row.get("usersServed") || "",
+          projectsShipped: row.get("projectsShipped") || "",
+          commitment: row.get("commitment") || "",
         };
       }
     }
@@ -241,6 +246,21 @@ async function fetchPortfolioData(googleSheet) {
         description: row.get("description") || "",
         date: row.get("date") || "",
         url: row.get("url") || "",
+      }));
+    }
+
+    // Load services
+    const servicesSheet = googleSheet.sheetsByTitle["Services"];
+    if (servicesSheet) {
+      const rows = await servicesSheet.getRows();
+      portfolioData.services = rows.map((row) => ({
+        title: row.get("title"),
+        subtitle: row.get("subtitle") || "",
+        description: row.get("description") || "",
+        features: row.get("features")?.split("\n").filter(Boolean) || [],
+        timeline: row.get("timeline") || "",
+        cta: row.get("cta") || "Discuss this",
+        icon: row.get("icon") || "",
       }));
     }
 

@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -8,18 +7,22 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Reveal, Section, SectionHeading } from "@/components/ui/section";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, RequestParams } from "@/lib/queryClient";
-import { CheckCircle } from "lucide-react";
+import { fieldClass, labelClass } from "@/lib/utils";
+import {
+  ArrowUpRight,
+  Check,
+  Linkedin,
+  Loader2,
+  Mail,
+  MapPin,
+  MessageCircle,
+} from "lucide-react";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
-import {
-  FaEnvelope,
-  FaLinkedin,
-  FaLocationDot,
-  FaPhone,
-} from "react-icons/fa6";
 import { ContactFormValues, PersonalInfo, SocialLinks } from "../types";
 
 export default function Contact({
@@ -30,47 +33,28 @@ export default function Contact({
   socialLinks: SocialLinks[];
 }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
   const { toast } = useToast();
-
   const form = useForm<ContactFormValues>({
-    defaultValues: {
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    },
+    defaultValues: { name: "", email: "", subject: "", message: "" },
   });
 
-  const linkedinUrl: string | undefined = useMemo(
-    () =>
-      socialLinks?.find((socialLink) => socialLink?.name === "linkedin")?.link,
-    [socialLinks]
+  const linkedinUrl = useMemo(
+    () => socialLinks?.find((s) => s?.name === "linkedin")?.link,
+    [socialLinks],
   );
 
   async function onSubmit(data: ContactFormValues) {
     setIsSubmitting(true);
-
     try {
-      await apiRequest({
-        method: "POST",
-        url: "/api/contact",
-        data,
-      } as RequestParams);
-
-      toast({
-        title: "Message sent!",
-        description:
-          "Your message has been sent successfully. I'll get back to you soon.",
-        variant: "default",
-      });
-
-      // Reset form
+      await apiRequest({ method: "POST", url: "/api/contact", data } as RequestParams);
+      toast({ title: "Message sent", description: "I'll get back to you shortly." });
       form.reset();
-    } catch (error) {
+      setSent(true);
+    } catch {
       toast({
-        title: "Error sending message",
-        description:
-          "There was an error sending your message. Please try again later.",
+        title: "Could not send",
+        description: "Something went wrong. Please try again, or email me directly.",
         variant: "destructive",
       });
     } finally {
@@ -78,170 +62,155 @@ export default function Contact({
     }
   }
 
+  const channels = [
+    {
+      icon: Mail,
+      label: "Email",
+      value: personalInfo.email,
+      href: `mailto:${personalInfo.email}`,
+    },
+    {
+      icon: MessageCircle,
+      label: "WhatsApp",
+      value: `+${personalInfo?.countryCode} ${personalInfo.phone}`,
+      href: `https://wa.me/${personalInfo?.countryCode}${personalInfo.phone?.replace(/\s+/g, "")}`,
+    },
+    ...(linkedinUrl
+      ? [
+          {
+            icon: Linkedin,
+            label: "LinkedIn",
+            value: personalInfo.name,
+            href: linkedinUrl,
+          },
+        ]
+      : []),
+    {
+      icon: MapPin,
+      label: "Location",
+      value: personalInfo.location,
+      href: null as string | null,
+    },
+  ];
+
   return (
-    <section
-      id="contact"
-      className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 scroll-mt-20"
-    >
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Get In Touch
-          </h2>
-          <div className="w-20 h-1 bg-primary-500 mx-auto rounded"></div>
-          <p className="text-gray-600 dark:text-gray-300 mt-4">
-            Feel free to contact me for any opportunities or questions
-          </p>
+    <Section id="contact">
+      <SectionHeading
+        id="contact"
+        eyebrow="Contact"
+        title="Let's build something"
+        lede="Open to new roles, contract work and collaborations. Tell me what you are working on — I reply within 24 hours."
+      />
+
+      <div className="mt-4 grid gap-x-12 gap-y-12 md:grid-cols-12">
+        {/* Channels */}
+        <div className="md:col-span-5">
+          <dl>
+            {channels.map((channel, i) => (
+              <Reveal
+                key={channel.label}
+                delay={i * 0.05}
+                className="flex items-center gap-4 border-b border-hairline py-5 first:border-t"
+              >
+                <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded border border-hairline bg-surface text-primary">
+                  <channel.icon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <dt className={labelClass}>{channel.label}</dt>
+                  <dd className="mt-1 truncate text-[15px] text-foreground">
+                    {channel.href ? (
+                      <a
+                        href={channel.href}
+                        target={channel.href.startsWith("http") ? "_blank" : undefined}
+                        rel="noopener noreferrer"
+                        className="link-underline"
+                      >
+                        {channel.value}
+                        {channel.href.startsWith("http") && (
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        )}
+                      </a>
+                    ) : (
+                      channel.value
+                    )}
+                  </dd>
+                </div>
+              </Reveal>
+            ))}
+          </dl>
         </div>
 
-        <div className="grid md:grid-cols-5 gap-8">
-          <div className="md:col-span-2 space-y-6">
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 transition-all duration-300 hover:shadow-lg">
-              <div className="flex items-center mb-4">
-                <div className="w-12 h-12 flex items-center justify-center bg-primary-100 dark:bg-primary-700/30 text-primary-600 dark:text-primary-500 rounded-lg mr-4">
-                  <FaEnvelope className="text-2xl" />
-                </div>
-                <div>
-                  <h3 className="font-heading text-lg font-semibold text-gray-900 dark:text-white">
-                    Email
-                  </h3>
-                  <a
-                    href={`mailto:${personalInfo.email}`}
-                    className="text-primary-600 dark:text-primary-500 hover:underline"
-                  >
-                    {personalInfo.email}
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 transition-all duration-300 hover:shadow-lg">
-              <div className="flex items-center mb-4">
-                <div className="w-12 h-12 flex items-center justify-center bg-primary-100 dark:bg-primary-700/30 text-primary-600 dark:text-primary-500 rounded-lg mr-4">
-                  <FaPhone className="text-2xl" />
-                </div>
-                <div>
-                  <h3 className="font-heading text-lg font-semibold text-gray-900 dark:text-white">
-                    Phone
-                  </h3>
-                  <a
-                    href={`tel:${personalInfo.phone}`}
-                    className="text-primary-600 dark:text-primary-500 hover:underline"
-                  >
-                    +{personalInfo?.countryCode} {personalInfo.phone}
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 transition-all duration-300 hover:shadow-lg">
-              <div className="flex items-center mb-4">
-                <div className="w-12 h-12 flex items-center justify-center bg-primary-100 dark:bg-primary-700/30 text-primary-600 dark:text-primary-500 rounded-lg mr-4">
-                  <FaLocationDot className="text-2xl" />
-                </div>
-                <div>
-                  <h3 className="font-heading text-lg font-semibold text-gray-900 dark:text-white">
-                    Location
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    {personalInfo.location}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {linkedinUrl && (
-              <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 transition-all duration-300 hover:shadow-lg">
-                <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 flex items-center justify-center bg-primary-100 dark:bg-primary-700/30 text-primary-600 dark:text-primary-500 rounded-lg mr-4">
-                    <FaLinkedin className="text-2xl" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading text-lg font-semibold text-gray-900 dark:text-white">
-                      LinkedIn
-                    </h3>
-                    <a
-                      href={linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary-600 dark:text-primary-500 underline"
-                    >
-                      {personalInfo.name}
-                    </a>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="md:col-span-3">
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
-              <h3 className="font-heading text-xl font-semibold text-gray-900 dark:text-white mb-6">
-                Send me a message
-              </h3>
-
-              <Form {...form}>
-                <form
-                  onSubmit={form.handleSubmit(onSubmit)}
-                  className="space-y-4"
+        {/* Form */}
+        <div className="md:col-span-7">
+          <Reveal delay={0.1}>
+            {sent ? (
+              <div className="flex flex-col items-start rounded-lg border border-hairline bg-surface p-8">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-success/30 text-success">
+                  <Check className="h-5 w-5" />
+                </span>
+                <h3 className="mt-5 text-xl font-semibold tracking-tight text-foreground">
+                  Message sent
+                </h3>
+                <p className="measure mt-2 text-[15px] text-muted-foreground">
+                  Thanks for reaching out — I'll come back to you within 24 hours.
+                </p>
+                <button
+                  onClick={() => setSent(false)}
+                  className="mt-6 inline-flex h-10 items-center rounded-md border border-hairline px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground/30 hover:bg-muted"
                 >
-                  {form.formState.isSubmitSuccessful && (
-                    <div className="bg-green-100 text-green-700 p-4 rounded-lg mb-4">
-                      <div className="flex items-center">
-                        <CheckCircle className="mr-2" />
-                        <span>Your message has been sent successfully!</span>
-                      </div>
-                    </div>
-                  )}
-
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    rules={{ required: "Name is required" }}
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-gray-700 dark:text-gray-300">
-                          Name
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="Enter your name"
-                            {...field}
-                            className="w-full px-4 py-2 border rounded-lg focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    rules={{
-                      required: "Email is required",
-                      pattern: {
-                        value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                        message: "Invalid email address",
-                      },
-                    }}
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-gray-700 dark:text-gray-300">
-                          Email
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="your@email.com"
-                            {...field}
-                            type="email"
-                            className="w-full px-4 py-2 border rounded-lg focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                  Send another
+                </button>
+              </div>
+            ) : (
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <FormField
+                      control={form.control}
+                      name="name"
+                      rules={{ required: "Name is required" }}
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className={labelClass}>Name</FormLabel>
+                          <FormControl>
+                            <Input
+                              placeholder="Your name"
+                              autoComplete="name"
+                              className={fieldClass}
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="email"
+                      rules={{
+                        required: "Email is required",
+                        pattern: {
+                          value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                          message: "Enter a valid email address",
+                        },
+                      }}
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className={labelClass}>Email</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="email"
+                              placeholder="you@company.com"
+                              autoComplete="email"
+                              className={fieldClass}
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
 
                   <FormField
                     control={form.control}
@@ -249,14 +218,12 @@ export default function Contact({
                     rules={{ required: "Subject is required" }}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-gray-700 dark:text-gray-300">
-                          Subject
-                        </FormLabel>
+                        <FormLabel className={labelClass}>Subject</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="Enter the subject of the email"
+                            placeholder="What is this about?"
+                            className={fieldClass}
                             {...field}
-                            className="w-full px-4 py-2 border rounded-lg focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                           />
                         </FormControl>
                         <FormMessage />
@@ -270,15 +237,13 @@ export default function Contact({
                     rules={{ required: "Message is required" }}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-gray-700 dark:text-gray-300">
-                          Message
-                        </FormLabel>
+                        <FormLabel className={labelClass}>Message</FormLabel>
                         <FormControl>
                           <Textarea
-                            placeholder="Enter your message here"
+                            rows={6}
+                            placeholder="A few lines about the project, the team and the timeline."
+                            className={`${fieldClass} h-auto resize-none py-3`}
                             {...field}
-                            rows={4}
-                            className="w-full px-4 py-2 border rounded-lg focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white resize-none"
                           />
                         </FormControl>
                         <FormMessage />
@@ -286,45 +251,26 @@ export default function Contact({
                     )}
                   />
 
-                  <Button
+                  <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full px-6 py-3 font-medium rounded-lg transition duration-300 flex justify-center items-center disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto"
                   >
                     {isSubmitting ? (
                       <>
-                        <svg
-                          className="animate-spin -ml-1 mr-2 h-4 w-4 text-white dark:text-white"
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                        >
-                          <circle
-                            className="opacity-25"
-                            cx="12"
-                            cy="12"
-                            r="10"
-                            stroke="currentColor"
-                            strokeWidth="4"
-                          ></circle>
-                          <path
-                            className="opacity-75"
-                            fill="currentColor"
-                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                          ></path>
-                        </svg>
-                        Sending...
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Sending
                       </>
                     ) : (
-                      "Send Message"
+                      "Send message"
                     )}
-                  </Button>
+                  </button>
                 </form>
               </Form>
-            </div>
-          </div>
+            )}
+          </Reveal>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,79 +1,61 @@
 import { useEffect, useState } from "react";
 
+/**
+ * Sections the navbar can highlight, in document order. Keep this in sync
+ * with the nav items in Navbar.tsx.
+ */
+export const SECTION_IDS = [
+  "about",
+  "services",
+  "experience",
+  "skills",
+  "projects",
+  "education",
+  "certificates",
+  "contact",
+  "book-appointment",
+] as const;
+
+/** Distance from the top of the viewport that counts as "under the header". */
+const HEADER_LINE = 96;
+
+/**
+ * Tracks which section is currently under the header.
+ *
+ * An IntersectionObserver is used purely as the trigger — it fires only when a
+ * section edge crosses the header band, so nothing runs on the main thread in
+ * between. The active section is then resolved from all section positions:
+ * the last one whose top has passed the header line. Resolving over every
+ * section (rather than only the intersecting ones) keeps the answer correct
+ * when two sections straddle the band at once.
+ */
 export function useActiveSection() {
-  const [activeSection, setActiveSection] = useState("about");
-  const [isScrolling, setIsScrolling] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Skip detection if we're in the middle of a programmatic scroll
-      if (isScrolling) return;
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
+    if (!elements.length) return;
 
-      const sections = [
-        "about",
-        "experience",
-        "skills",
-        "projects",
-        "education",
-        "contact",
-        "book-appointment",
-      ];
-
-      let bestSection = "about";
-      let bestScore = -Infinity;
-
-      for (const sectionId of sections) {
-        const element = document.getElementById(sectionId);
-        if (!element) continue;
-
-        const rect = element.getBoundingClientRect();
-        const viewportHeight = window.innerHeight;
-        
-        // Calculate how much of the section is visible in the viewport
-        const visibleTop = Math.max(0, rect.top);
-        const visibleBottom = Math.min(viewportHeight, rect.bottom);
-        const visibleHeight = Math.max(0, visibleBottom - visibleTop);
-        
-        // Calculate a score based on visibility and position
-        // Higher score for sections that are more visible and closer to the top
-        const visibilityScore = visibleHeight / rect.height;
-        const positionScore = Math.max(0, 1 - (rect.top / viewportHeight));
-        
-        // Add bonus for sections that are at the top of the viewport
-        const topBonus = rect.top <= 150 ? 0.5 : 0;
-        
-        const score = visibilityScore * positionScore + topBonus;
-
-        if (score > bestScore) {
-          bestScore = score;
-          bestSection = sectionId;
-        }
+    const resolve = () => {
+      let current = "";
+      for (const el of elements) {
+        if (el.getBoundingClientRect().top <= HEADER_LINE) current = el.id;
+        else break;
       }
-
-      setActiveSection(bestSection);
+      // Before the first section has reached the header, highlight nothing.
+      setActiveSection(current);
     };
 
-    // Listen for custom scroll events that indicate programmatic scrolling
-    const handleProgrammaticScroll = () => {
-      setIsScrolling(true);
-      setTimeout(() => setIsScrolling(false), 1000); // Increased delay
-    };
+    const observer = new IntersectionObserver(resolve, {
+      rootMargin: `-${HEADER_LINE}px 0px -60% 0px`,
+      threshold: 0,
+    });
 
-    // Listen for manual active section setting
-    const handleSetActiveSection = (event: CustomEvent) => {
-      setActiveSection(event.detail.sectionId);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    window.addEventListener("programmatic-scroll", handleProgrammaticScroll);
-    window.addEventListener("set-active-section", handleSetActiveSection as EventListener);
-    
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("programmatic-scroll", handleProgrammaticScroll);
-      window.removeEventListener("set-active-section", handleSetActiveSection as EventListener);
-    };
-  }, [isScrolling]);
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return activeSection;
 }

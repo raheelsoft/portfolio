@@ -54,7 +54,11 @@ export const queryClient = new QueryClient({
       refetchInterval: false,
       refetchOnWindowFocus: false,
       staleTime: Infinity,
-      retry: false,
+      // The portfolio data comes from the Google Sheets API, which returns an
+      // intermittent 500. Without a retry a single blip strands the visitor on
+      // the loading screen, so back off and try twice more before giving up.
+      retry: 2,
+      retryDelay: (attempt) => Math.min(1000 * 2 ** attempt, 4000),
     },
     mutations: {
       retry: false,

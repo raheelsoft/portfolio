@@ -1,479 +1,434 @@
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
+  DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ImageWithFallback } from "@/components/ui/image-with-fallback";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { ProjectCover } from "@/components/ui/project-cover";
+import { Reveal, Section, SectionHeading } from "@/components/ui/section";
+import { cn } from "@/lib/utils";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Github, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import {
-  FaChevronLeft,
-  FaChevronRight,
-  FaExternalLinkAlt,
-  FaGithub,
-  FaInfoCircle,
-  FaStar,
-} from "react-icons/fa";
 import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import { Projects } from "../types";
 
-export default function Project({ projects }: { projects: Projects[] }) {
-  const isMobile = useIsMobile();
-  const gridNumber: number = 2;
-  const [selectedProject, setSelectedProject] = useState<number | null>(null);
-  const fallbackSrc: string =
-    "https://images.unsplash.com/photo-1551033406-611cf9a28f67?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80";
-  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
-  const [direction, setDirection] = useState<"left" | "right">("right");
-  const [isImageLoading, setIsImageLoading] = useState(false);
-  const [currentImage, setCurrentImage] = useState<string | null>(null);
-  const projectsPerPage = isMobile ? 1 : 2;
-  const isAtEnd = currentProjectIndex + projectsPerPage >= projects.length;
-  const isAtStart = currentProjectIndex === 0;
+/**
+ * Client screenshots are other people's work product and were served from an
+ * access-controlled host, so projects ship with generated cover art instead.
+ * Flip this on to use the `images` column again for work we own outright.
+ */
+const USE_CLIENT_SCREENSHOTS = false;
 
-  // Preload image function
-  const preloadImage = (src: string) => {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      img.src = src;
-      img.onload = resolve;
-      img.onerror = reject;
-    });
-  };
+const FALLBACK_IMAGE =
+  "https://images.unsplash.com/photo-1551033406-611cf9a28f67?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80";
 
-  const openProjectDetails = (index: number) => {
-    setSelectedProject(index);
-  };
+function metaLine(project: Projects) {
+  return [project.role, project.company].filter(Boolean).join(" · ");
+}
 
-  const closeProjectDetails = () => {
-    setSelectedProject(null);
-  };
+/* ------------------------------------------------------------------- Row */
 
-  const nextProject = () => {
-    if (!isAtEnd) {
-      setDirection("right");
-      setCurrentProjectIndex((prevIndex) => prevIndex + projectsPerPage);
-    }
-  };
-
-  const prevProject = () => {
-    if (!isAtStart) {
-      setDirection("left");
-      setCurrentProjectIndex((prevIndex) => prevIndex - projectsPerPage);
-    }
-  };
-
-  const navigateToNextProject = async () => {
-    if (selectedProject !== null && selectedProject < projects.length - 1) {
-      setIsImageLoading(true);
-      const nextProject = projects[selectedProject + 1];
-      const nextImage = nextProject.images?.[0] || nextProject.image;
-
-      if (nextImage) {
-        try {
-          await preloadImage(nextImage);
-          setCurrentImage(nextImage);
-          setSelectedProject(selectedProject + 1);
-        } catch (error) {
-          console.error("Error preloading image:", error);
-          setSelectedProject(selectedProject + 1);
-        }
-      } else {
-        setSelectedProject(selectedProject + 1);
-      }
-      setIsImageLoading(false);
-    }
-  };
-
-  const navigateToPrevProject = async () => {
-    if (selectedProject !== null && selectedProject > 0) {
-      setIsImageLoading(true);
-      const prevProject = projects[selectedProject - 1];
-      const prevImage = prevProject.images?.[0] || prevProject.image;
-
-      if (prevImage) {
-        try {
-          await preloadImage(prevImage);
-          setCurrentImage(prevImage);
-          setSelectedProject(selectedProject - 1);
-        } catch (error) {
-          console.error("Error preloading image:", error);
-          setSelectedProject(selectedProject - 1);
-        }
-      } else {
-        setSelectedProject(selectedProject - 1);
-      }
-      setIsImageLoading(false);
-    }
-  };
-
-  // Update current image when project changes
-  useEffect(() => {
-    if (selectedProject !== null) {
-      const project = projects[selectedProject];
-      const image = project.images?.[0] || project.image;
-      setCurrentImage(image || null);
-    }
-  }, [selectedProject, projects]);
-
-  const handleClick = (e: React.MouseEvent, index: number) => {
-    if (e.target instanceof HTMLButtonElement) {
-      e.stopPropagation();
-      return;
-    }
-    openProjectDetails(index);
-  };
+/**
+ * One project as a full-width editorial row: a large screenshot on one side,
+ * the write-up on the other, alternating sides down the page. The whole row is
+ * a single control that opens the case-study dialog.
+ */
+function ProjectRow({
+  project,
+  index,
+  total,
+  onOpen,
+}: {
+  project: Projects;
+  index: number;
+  total: number;
+  onOpen: () => void;
+}) {
+  const cover = USE_CLIENT_SCREENSHOTS
+    ? project.images?.[0] || project.image
+    : undefined;
+  const reversed = index % 2 === 1;
+  const shownTech = project.technologies.slice(0, 5);
+  const restTech = project.technologies.length - shownTech.length;
+  // The single strongest outcome, pulled out so each row reads as a result.
+  const headline = project.impacts?.find((i) => i.trim())?.trim();
 
   return (
-    <section
-      id="projects"
-      className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 scroll-mt-20"
-    >
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="font-heading text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-4 relative inline-block">
-            Professional Projects
-            <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-24 h-1.5 bg-gradient-to-r from-primary-500 to-primary-700 rounded-full" />
-          </h2>
+    <Reveal as="li" className="border-b border-hairline">
+      <div className="group relative grid items-center gap-x-14 gap-y-8 py-12 lg:grid-cols-12 lg:py-16">
+        <div className={cn("lg:col-span-7", reversed && "lg:order-2")}>
+          {cover ? (
+            <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-hairline bg-surface-raised">
+              <ImageWithFallback
+                src={cover}
+                fallbackSrc={FALLBACK_IMAGE}
+                alt=""
+                className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+              {(project.images?.length ?? 0) > 1 && (
+                <span className="absolute bottom-3 right-3 rounded border border-hairline bg-background/85 px-2 py-1 font-mono text-eyebrow uppercase text-muted-foreground backdrop-blur">
+                  {project.images!.length} screens
+                </span>
+              )}
+            </div>
+          ) : (
+            <ProjectCover
+              project={project}
+              className="aspect-[16/10] rounded-md border border-hairline transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            />
+          )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative">
-          {projects
-            .slice(currentProjectIndex, currentProjectIndex + projectsPerPage)
-            .map((project, index) => (
-              <div
-                key={currentProjectIndex + index}
-                className={`group bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden transition-all duration-500 ease-in-out hover:shadow-xl hover:translate-y-[-8px] cursor-pointer ${
-                  direction === "right"
-                    ? "animate-in slide-in-from-right fade-in"
-                    : "animate-in slide-in-from-left fade-in"
-                }`}
-                onClick={(e) => handleClick(e, currentProjectIndex + index)}
+        <div
+          className={cn("lg:col-span-5", reversed && "lg:order-1")}
+        >
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-eyebrow text-primary">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span aria-hidden className="h-px w-6 bg-hairline" />
+            <span className="font-mono text-eyebrow uppercase text-muted-foreground">
+              {project.period}
+            </span>
+          </div>
+
+          <h3 className="mt-5 text-2xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-3xl">
+            {/* The stretched control makes the whole row activatable while
+                keeping the accessible name on the project title. */}
+            <button
+              onClick={onOpen}
+              className="text-left after:absolute after:inset-0 after:rounded-md after:content-['']"
+            >
+              {project.title}
+              <span className="sr-only">
+                {" "}
+                — project {index + 1} of {total}, open case study
+              </span>
+            </button>
+          </h3>
+
+          {metaLine(project) && (
+            <p className="mt-2 text-sm text-muted-foreground">{metaLine(project)}</p>
+          )}
+
+          <p className="mt-4 line-clamp-3 text-[15px] leading-relaxed text-muted-foreground">
+            {project.description}
+          </p>
+
+          {headline && (
+            <p
+              className="mt-5 border-l-2 border-primary pl-4 text-[15px] leading-relaxed text-foreground"
+              dangerouslySetInnerHTML={{ __html: headline }}
+            />
+          )}
+
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {shownTech.map((tech, i) => (
+              <li
+                key={i}
+                className="rounded border border-hairline bg-surface px-2.5 py-1 font-mono text-xs text-muted-foreground"
               >
-                {/* Project content */}
-                {project.images?.length || project.image ? (
-                  <div className="w-full h-56 overflow-hidden relative">
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-10 w-10 rounded-full hover:text-primary-500 absolute top-3 right-3 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm z-20 transition-transform duration-300 hover:scale-110"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        openProjectDetails(currentProjectIndex + index);
-                      }}
-                    >
-                      <FaInfoCircle className="h-5 w-5" />
-                    </Button>
-                    <ImageWithFallback
-                      src={project.images?.[0] || project.image || ""}
-                      fallbackSrc={fallbackSrc}
-                      alt={`${project.title} screenshot`}
-                      className="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                  </div>
-                ) : null}
-
-                <div className="p-6">
-                  <div className="flex justify-between items-start mb-3">
-                    <h3 className="font-heading text-xl font-bold text-gray-900 dark:text-white line-clamp-1">
-                      {project.title}
-                    </h3>
-                    <span className="text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap ml-3 bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full">
-                      {project.period}
-                    </span>
-                  </div>
-
-                  <div className="text-base text-primary-700 dark:text-primary-300 font-semibold mb-3 line-clamp-1">
-                    {project.role} • {project.company}
-                  </div>
-
-                  <p className="text-base text-gray-700 dark:text-gray-300 line-clamp-2 mb-5">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mb-5">
-                    {project.technologies
-                      .slice(0, gridNumber)
-                      .map((tech, i) => (
-                        <span
-                          key={i}
-                          className="px-3 py-1 bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 text-gray-800 dark:text-gray-200 rounded-full text-sm font-medium shadow-sm"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    {project.technologies.length > gridNumber && (
-                      <span className="px-3 py-1 bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 text-gray-800 dark:text-gray-200 rounded-full text-sm font-medium shadow-sm">
-                        +{project.technologies.length - gridNumber}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-end gap-3 border-t border-gray-200 dark:border-gray-700 pt-4 mt-auto">
-                    {project.githubUrl && (
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8 rounded-full hover:text-primary-500 bg-gray-100 dark:bg-gray-800 transition-all duration-300 hover:scale-110"
-                        asChild
-                      >
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <FaGithub className="h-4 w-4" />
-                        </a>
-                      </Button>
-                    )}
-                    {project.liveUrl && (
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8 rounded-full hover:text-primary-500 bg-gray-100 dark:bg-gray-800 transition-all duration-300 hover:scale-110"
-                        asChild
-                      >
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <FaExternalLinkAlt className="h-4 w-4" />
-                        </a>
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              </div>
+                {tech}
+              </li>
             ))}
-        </div>
-        <div className="flex items-center justify-center gap-6 mt-8">
-          <Button
-            onClick={prevProject}
-            variant="ghost"
-            size="icon"
-            disabled={isAtStart}
-            className={`h-12 w-12 rounded-full bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 transition-all duration-300 ${
-              isAtStart
-                ? "opacity-50 cursor-not-allowed"
-                : "hover:text-primary-500 hover:scale-110 hover:shadow-lg"
-            }`}
-          >
-            <FaChevronLeft className="h-5 w-5" />
-          </Button>
-          <Button
-            onClick={nextProject}
-            variant="ghost"
-            size="icon"
-            disabled={isAtEnd}
-            className={`h-12 w-12 rounded-full bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 transition-all duration-300 ${
-              isAtEnd
-                ? "opacity-50 cursor-not-allowed"
-                : "hover:text-primary-500 hover:scale-110 hover:shadow-lg"
-            }`}
-          >
-            <FaChevronRight className="h-5 w-5" />
-          </Button>
+            {restTech > 0 && (
+              <li className="px-1 py-1 font-mono text-xs text-muted-foreground">
+                +{restTech}
+              </li>
+            )}
+          </ul>
+
+          <p className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-foreground">
+            View case study
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </p>
         </div>
       </div>
+    </Reveal>
+  );
+}
 
-      {/* Project Detail Dialog */}
-      {selectedProject !== null && projects[selectedProject] && (
-        <Dialog
-          open={selectedProject !== null}
-          onOpenChange={closeProjectDetails}
-        >
-          <DialogContent className="max-w-4xl max-h-[85vh] overflow-y-auto bg-white dark:bg-gray-800">
-            <div className="absolute top-1/2 -translate-y-1/2 left-4 z-50">
-              <Button
-                onClick={navigateToPrevProject}
-                variant="ghost"
-                size="icon"
-                disabled={selectedProject === 0}
-                className={`h-12 w-12 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm transition-all duration-300 ${
-                  selectedProject === 0
-                    ? "opacity-50 cursor-not-allowed"
-                    : "hover:text-primary-500 hover:scale-110 hover:shadow-lg"
-                }`}
-              >
-                <FaChevronLeft className="h-5 w-5" />
-              </Button>
-            </div>
-            <div className="absolute top-1/2 -translate-y-1/2 right-4 z-50">
-              <Button
-                onClick={navigateToNextProject}
-                variant="ghost"
-                size="icon"
-                disabled={selectedProject === projects.length - 1}
-                className={`h-12 w-12 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm transition-all duration-300 ${
-                  selectedProject === projects.length - 1
-                    ? "opacity-50 cursor-not-allowed"
-                    : "hover:text-primary-500 hover:scale-110 hover:shadow-lg"
-                }`}
-              >
-                <FaChevronRight className="h-5 w-5" />
-              </Button>
-            </div>
-            <DialogHeader>
-              <DialogTitle className="text-3xl font-bold text-gray-900 dark:text-white relative inline-block">
-                {projects[selectedProject].title}
-                <div className="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-primary-500 to-primary-700 rounded-full" />
-              </DialogTitle>
-              <div className="text-base text-gray-600 dark:text-gray-400 mt-4">
-                {projects[selectedProject].period}
-              </div>
-            </DialogHeader>
+/* ----------------------------------------------------------------- Modal */
 
-            <div className="text-base text-primary-700 dark:text-primary-300 italic mb-6">
-              <strong>My Role:</strong> {projects[selectedProject].role}
-              <span className="text-gray-600 dark:text-gray-400 ml-4 bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 p-2 rounded-lg">
-                {projects[selectedProject].company}
-              </span>
-            </div>
+function ProjectModal({
+  project,
+  index,
+  total,
+  onClose,
+  onPrev,
+  onNext,
+}: {
+  project: Projects;
+  index: number;
+  total: number;
+  onClose: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+}) {
+  // Arrow keys move between projects while the dialog is open.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") onPrev();
+      if (e.key === "ArrowRight") onNext();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onPrev, onNext]);
 
-            {/* Project images carousel in dialog */}
-            {projects[selectedProject].images &&
-            projects[selectedProject].images.length > 0 ? (
-              <div className="w-full h-80 overflow-hidden my-6 relative">
-                {isImageLoading && (
-                  <div className="absolute inset-0 bg-gray-100 dark:bg-gray-800 animate-pulse z-10" />
-                )}
-                <Carousel
-                  showArrows={true}
-                  showStatus={false}
-                  showThumbs={true}
-                  infiniteLoop={true}
-                  className="project-carousel-dialog"
-                >
-                  {projects[selectedProject].images.map((imgSrc, idx) => (
-                    <div key={idx} className="h-80">
+  const hasImages =
+    USE_CLIENT_SCREENSHOTS && Boolean(project.images?.length || project.image);
+  const highlights = project.highlights?.filter((h) => h.trim()) ?? [];
+  const impacts = project.impacts?.filter((i) => i.trim()) ?? [];
+
+  return (
+    <Dialog open onOpenChange={onClose}>
+      <DialogContent className="max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-lg border border-hairline bg-background p-0">
+        <DialogTitle className="sr-only">{project.title}</DialogTitle>
+        <DialogDescription className="sr-only">{project.description}</DialogDescription>
+
+        <div className="flex flex-shrink-0 items-center justify-between border-b border-hairline px-5 py-3.5">
+          <span className="font-mono text-eyebrow uppercase text-muted-foreground">
+            Project {index + 1} / {total}
+          </span>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={onPrev}
+              disabled={index === 0}
+              aria-label="Previous project"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-30"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button
+              onClick={onNext}
+              disabled={index === total - 1}
+              aria-label="Next project"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-30"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <DialogPrimitive.Close
+              aria-label="Close"
+              className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <X className="h-4 w-4" />
+            </DialogPrimitive.Close>
+          </div>
+        </div>
+
+        <div className="project-carousel-dialog max-h-[calc(90vh-57px)] overflow-y-auto">
+          <div className="border-b border-hairline bg-surface-raised">
+            {!hasImages ? (
+              <ProjectCover project={project} className="aspect-[16/9]" showCaption={false} />
+            ) : project.images?.length ? (
+                <Carousel showArrows showStatus={false} showThumbs={false} infiniteLoop emulateTouch>
+                  {project.images.map((src, i) => (
+                    <div key={i} className="aspect-[16/9]">
                       <ImageWithFallback
-                        src={imgSrc}
-                        fallbackSrc={fallbackSrc}
-                        alt={`${projects[selectedProject].title} screenshot ${
-                          idx + 1
-                        }`}
-                        className={`w-full h-80 object-contain transition-opacity duration-300 ${
-                          isImageLoading ? "opacity-0" : "opacity-100"
-                        }`}
-                        onLoad={() => setIsImageLoading(false)}
+                        src={src}
+                        fallbackSrc={FALLBACK_IMAGE}
+                        alt={`${project.title}, screenshot ${i + 1}`}
+                        className="h-full w-full object-cover"
                       />
                     </div>
                   ))}
                 </Carousel>
-              </div>
-            ) : projects[selectedProject].image ? (
-              <div className="w-full h-80 overflow-hidden my-6 relative">
-                {isImageLoading && (
-                  <div className="absolute inset-0 bg-gray-100 dark:bg-gray-800 animate-pulse z-10" />
-                )}
+            ) : (
+              <div className="aspect-[16/9]">
                 <ImageWithFallback
-                  src={projects[selectedProject].image}
-                  fallbackSrc={fallbackSrc}
-                  alt={`${projects[selectedProject].title} screenshot`}
-                  className={`w-full h-80 object-contain transition-opacity duration-300 ${
-                    isImageLoading ? "opacity-0" : "opacity-100"
-                  }`}
-                  onLoad={() => setIsImageLoading(false)}
+                  src={project.image!}
+                  fallbackSrc={FALLBACK_IMAGE}
+                  alt={project.title}
+                  className="h-full w-full object-cover"
                 />
               </div>
-            ) : null}
+            )}
+          </div>
 
-            {/* Project description */}
-            <div className="text-lg mb-6">
-              {projects[selectedProject].description}
+          <div className="grid gap-x-12 gap-y-10 px-6 py-8 sm:px-8 md:grid-cols-3">
+            <div className="md:col-span-2">
+              <p className="font-mono text-eyebrow uppercase text-muted-foreground">
+                {project.period}
+                {metaLine(project) && (
+                  <>
+                    <span aria-hidden className="px-2 text-hairline">/</span>
+                    {metaLine(project)}
+                  </>
+                )}
+              </p>
+
+              <h2 className="mt-3 text-display-sm font-semibold text-foreground">
+                {project.title}
+              </h2>
+
+              <p className="measure mt-5 text-base leading-relaxed text-muted-foreground">
+                {project.description}
+              </p>
+
+              {highlights.length > 0 && (
+                <div className="mt-9 border-t border-hairline pt-6">
+                  <h3 className="font-mono text-eyebrow uppercase text-foreground">
+                    Key achievements
+                  </h3>
+                  <ul className="mt-4 space-y-3">
+                    {highlights.map((h, i) => (
+                      <li
+                        key={i}
+                        className="flex gap-3 text-[15px] leading-relaxed text-muted-foreground"
+                      >
+                        <span aria-hidden className="mt-2.5 h-px w-3 flex-shrink-0 bg-primary" />
+                        <span dangerouslySetInnerHTML={{ __html: h }} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {impacts.length > 0 && (
+                <div className="mt-9 border-t border-hairline pt-6">
+                  <h3 className="font-mono text-eyebrow uppercase text-foreground">
+                    Impact
+                  </h3>
+                  <ul className="mt-4 space-y-3">
+                    {impacts.map((imp, i) => (
+                      <li
+                        key={i}
+                        className="flex gap-3 text-[15px] leading-relaxed text-muted-foreground"
+                      >
+                        <span aria-hidden className="mt-2.5 h-px w-3 flex-shrink-0 bg-primary" />
+                        <span dangerouslySetInnerHTML={{ __html: imp }} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {(project.liveUrl || project.githubUrl) && (
+                <div className="mt-9 flex flex-wrap gap-3">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 items-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-90"
+                    >
+                      Live site
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 items-center gap-2 rounded-md border border-hairline px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground/30 hover:bg-muted"
+                    >
+                      <Github className="h-4 w-4" />
+                      Source
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
 
-            {/* Project highlights */}
-            <div className="mb-8">
-              <h4 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white relative inline-block">
-                Key Achievements
-                <div className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-primary-500 to-primary-700 rounded-full" />
-              </h4>
-              <ul className="space-y-3 mt-6">
-                {projects[selectedProject].highlights.map((highlight, i) => {
-                  if (!highlight.trim()) return null;
-
-                  return (
-                    <li key={i} className="flex gap-4 items-start">
-                      {highlight && (
-                        <FaStar className="text-yellow-500 mt-1 flex-shrink-0 h-5 w-5" />
-                      )}
-                      <span
-                        className="text-gray-700 dark:text-gray-300"
-                        dangerouslySetInnerHTML={{ __html: highlight }}
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-            {/* Project impact */}
-            <div className="mb-8">
-              <h4 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white relative inline-block">
-                Impacts
-                <div className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-primary-500 to-primary-700 rounded-full" />
-              </h4>
-              <ul className="space-y-3 mt-6">
-                {projects[selectedProject]?.impacts?.map((impact, i) => {
-                  if (!impact.trim()) return null;
-
-                  return (
-                    <li key={i} className="flex gap-4 items-start">
-                      {impact && (
-                        <FaStar className="text-yellow-500 mt-1 flex-shrink-0 h-5 w-5" />
-                      )}
-                      <span
-                        className="text-gray-700 dark:text-gray-300"
-                        dangerouslySetInnerHTML={{ __html: impact }}
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            {/* Technologies */}
-            <div>
-              <h4 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white relative inline-block">
-                Technologies Used
-                <div className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-primary-500 to-primary-700 rounded-full" />
-              </h4>
-              <div className="flex flex-wrap gap-3 mt-6">
-                {projects[selectedProject].technologies.map((tech, i) => (
-                  <span
+            <aside className="md:col-span-1">
+              <h3 className="font-mono text-eyebrow uppercase text-muted-foreground">Stack</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {project.technologies.map((tech, i) => (
+                  <li
                     key={i}
-                    className="px-4 py-2 bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 text-gray-800 dark:text-gray-200 rounded-xl text-sm font-medium shadow-sm"
+                    className="rounded border border-hairline bg-surface px-2.5 py-1 font-mono text-xs text-muted-foreground"
                   >
                     {tech}
-                  </span>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
 
-            {projects?.[selectedProject]?.liveUrl && (
-              <div className="mt-8">
-                <Button
-                  asChild
-                  className="w-full sm:w-auto bg-gradient-to-r from-primary-500 to-primary-700 hover:from-primary-600 hover:to-primary-800 text-white shadow-lg hover:shadow-xl transition-all duration-300"
-                >
-                  <a
-                    href={projects[selectedProject]?.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View Project
-                  </a>
-                </Button>
-              </div>
-            )}
-          </DialogContent>
-        </Dialog>
+              <dl className="mt-8 space-y-3 border-t border-hairline pt-6 text-sm">
+                {project.role && (
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-muted-foreground">Role</dt>
+                    <dd className="text-right font-medium text-foreground">{project.role}</dd>
+                  </div>
+                )}
+                {project.company && (
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-muted-foreground">Company</dt>
+                    <dd className="text-right font-medium text-foreground">{project.company}</dd>
+                  </div>
+                )}
+                <div className="flex justify-between gap-4">
+                  <dt className="text-muted-foreground">Period</dt>
+                  <dd className="text-right font-medium text-foreground">{project.period}</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+/* --------------------------------------------------------------- Section */
+
+const INITIAL_VISIBLE = 6;
+
+export default function Project({ projects }: { projects: Projects[] }) {
+  const [selected, setSelected] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
+
+  const visible = showAll ? projects : projects.slice(0, INITIAL_VISIBLE);
+  const hidden = projects.length - visible.length;
+
+  return (
+    <Section id="projects">
+      <SectionHeading
+        id="projects"
+        eyebrow="Selected work"
+        title="Things I have built"
+        lede={`${projects.length} projects shipped to production. Open any one for the brief, the stack and what it changed.`}
+      />
+
+      <ol className="mt-4">
+        {visible.map((project, i) => (
+          <ProjectRow
+            key={i}
+            project={project}
+            index={i}
+            total={projects.length}
+            onOpen={() => setSelected(i)}
+          />
+        ))}
+      </ol>
+
+      {hidden > 0 && (
+        <div className="pt-12 text-center">
+          <button
+            onClick={() => setShowAll(true)}
+            className="inline-flex h-11 items-center gap-2 rounded-md border border-hairline px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/30 hover:bg-muted"
+          >
+            Show {hidden} more {hidden === 1 ? "project" : "projects"}
+            <ArrowDown className="h-4 w-4" />
+          </button>
+        </div>
       )}
-    </section>
+
+      {selected !== null && projects[selected] && (
+        <ProjectModal
+          project={projects[selected]}
+          index={selected}
+          total={projects.length}
+          onClose={() => setSelected(null)}
+          onPrev={() => setSelected((p) => (p !== null && p > 0 ? p - 1 : p))}
+          onNext={() =>
+            setSelected((p) => (p !== null && p < projects.length - 1 ? p + 1 : p))
+          }
+        />
+      )}
+    </Section>
   );
 }

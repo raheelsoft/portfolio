@@ -1,5 +1,6 @@
 import About from "@/components/About";
-import AnimatedSection from "@/components/AnimatedSection";
+import AppointmentBooking from "@/components/AppointmentBooking";
+import Certificates from "@/components/Certificates";
 import Contact from "@/components/Contact";
 import Education from "@/components/Education";
 import Experience from "@/components/Experience";
@@ -7,71 +8,60 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
 import Project from "@/components/Project";
+import Services from "@/components/Services";
 import Skills from "@/components/Skills";
 import VideoIntro from "@/components/VideoIntro";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import AppointmentBooking from "../components/AppointmentBooking";
-import { usePortfolio } from "../hooks/usePortfolioData";
+import { usePortfolio } from "@/hooks/usePortfolioData";
 
 export default function Home() {
-  const { personalInfo, experience, skills, projects, education, socialLinks } =
-    usePortfolio();
+  const {
+    personalInfo,
+    experience,
+    skills,
+    projects,
+    education,
+    socialLinks,
+    services,
+    certificates,
+  } = usePortfolio();
   const activeSection = useActiveSection();
 
   return (
-    <div className="antialiased bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen">
+    <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="#main"
+        className="sr-only left-4 top-4 z-[60] rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background focus:not-sr-only focus:fixed"
+      >
+        Skip to content
+      </a>
+
       {personalInfo && (
         <Navbar activeSection={activeSection} personalInfo={personalInfo} />
       )}
-      <main className="pt-20 pb-16">
-        {personalInfo && (
-          <AnimatedSection>
-            <Hero socialLinks={socialLinks} personalInfo={personalInfo} />
-          </AnimatedSection>
+
+      <main id="main">
+        {personalInfo && <Hero socialLinks={socialLinks} personalInfo={personalInfo} />}
+        {personalInfo?.summary && <About summary={personalInfo.summary} />}
+        <Services services={services} />
+        {experience?.length > 0 && <Experience experience={experience} />}
+        {skills?.length > 0 && <Skills skills={skills} />}
+        {projects?.length > 0 && <Project projects={projects} />}
+        {education?.length > 0 && <Education education={education} />}
+        {certificates && certificates.length > 0 && (
+          <Certificates certificates={certificates} />
         )}
-        {personalInfo?.summary && (
-          <AnimatedSection>
-            <About summary={personalInfo.summary} />
-          </AnimatedSection>
-        )}
-        {experience?.length > 0 && (
-          <AnimatedSection>
-            <Experience experience={experience} />
-          </AnimatedSection>
-        )}
-        {skills?.length > 0 && (
-          <AnimatedSection>
-            <Skills skills={skills} />
-          </AnimatedSection>
-        )}
-        {projects?.length > 0 && (
-          <AnimatedSection>
-            <Project projects={projects} />
-          </AnimatedSection>
-        )}
-        {education?.length > 0 && (
-          <AnimatedSection>
-            <Education education={education} />
-          </AnimatedSection>
-        )}
-        {personalInfo && (
-          <AnimatedSection>
-            <Contact socialLinks={socialLinks} personalInfo={personalInfo} />
-          </AnimatedSection>
-        )}
-        <AnimatedSection>
-          <AppointmentBooking />
-        </AnimatedSection>
+        {personalInfo && <Contact socialLinks={socialLinks} personalInfo={personalInfo} />}
+        <AppointmentBooking />
       </main>
-      
-      {/* Video Introduction Component - Only show if YouTube URL exists */}
+
       {personalInfo?.youtubeVideoUrl && (
-        <VideoIntro 
-          youtubeUrl={personalInfo.youtubeVideoUrl} 
-          title="Meet Raheel Butt - Introduction"
+        <VideoIntro
+          youtubeUrl={personalInfo.youtubeVideoUrl}
+          title={`Meet ${personalInfo.name}`}
         />
       )}
-      
+
       {socialLinks?.length > 0 && personalInfo && (
         <Footer socialLinks={socialLinks} personalInfo={personalInfo} />
       )}

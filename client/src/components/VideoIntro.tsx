@@ -1,141 +1,68 @@
-import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Play, X } from "lucide-react";
-import React, { useRef, useState } from "react";
+import { useState } from "react";
 
 interface VideoIntroProps {
   youtubeUrl: string;
   title?: string;
 }
 
-export default function VideoIntro({ youtubeUrl, title = "Introduction Video" }: VideoIntroProps) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [dragging, setDragging] = useState(false);
-  const dragStart = useRef({ x: 0, y: 0 });
-  const modalRef = useRef<HTMLDivElement>(null);
+function getVideoId(url: string) {
+  if (!url || typeof url !== "string") return null;
+  const match = url.match(
+    /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/,
+  );
+  return match && match[2].length === 11 ? match[2] : null;
+}
 
-  // Extract video ID from YouTube URL
-  const getVideoId = (url: string) => {
-    if (!url || typeof url !== 'string') return null;
-    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-    const match = url.match(regExp);
-    return match && match[2].length === 11 ? match[2] : null;
-  };
-
+export default function VideoIntro({
+  youtubeUrl,
+  title = "Introduction",
+}: VideoIntroProps) {
+  const [open, setOpen] = useState(false);
   const videoId = getVideoId(youtubeUrl);
-
-  // Don't render if no valid video ID
-  if (!videoId) {
-    return null;
-  }
-
-  const openModal = () => {
-    setIsModalOpen(true);
-    setPosition({ x: 0, y: 0 }); // Reset position when opening
-  };
-  const closeModal = () => setIsModalOpen(false);
-
-  // Drag handlers
-  const onMouseDown = (e: React.MouseEvent) => {
-    setDragging(true);
-    dragStart.current = {
-      x: e.clientX - position.x,
-      y: e.clientY - position.y,
-    };
-    document.body.style.userSelect = "none";
-  };
-
-  const onMouseMove = (e: MouseEvent) => {
-    if (!dragging) return;
-    setPosition({
-      x: e.clientX - dragStart.current.x,
-      y: e.clientY - dragStart.current.y,
-    });
-  };
-
-  const onMouseUp = () => {
-    setDragging(false);
-    document.body.style.userSelect = "";
-  };
-
-  // Attach/detach listeners
-  React.useEffect(() => {
-    if (dragging) {
-      window.addEventListener("mousemove", onMouseMove);
-      window.addEventListener("mouseup", onMouseUp);
-    } else {
-      window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("mouseup", onMouseUp);
-    }
-    return () => {
-      window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("mouseup", onMouseUp);
-    };
-    // eslint-disable-next-line
-  }, [dragging]);
+  if (!videoId) return null;
 
   return (
     <>
-      {/* Floating Video Button */}
-      <div className="fixed bottom-6 right-6 z-40">
-        <Button
-          onClick={openModal}
-          className="bg-primary hover:bg-primary/90 text-white rounded-full w-16 h-16 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110"
-          size="lg"
-        >
-          <Play className="w-6 h-6 ml-1" />
-        </Button>
-        <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center animate-pulse">
-          <span className="text-xs">▶</span>
-        </div>
-      </div>
+      <button
+        onClick={() => setOpen(true)}
+        className="group fixed bottom-6 right-6 z-40 inline-flex h-11 items-center gap-2.5 rounded-full border border-hairline bg-background/90 pl-3 pr-4 text-sm font-medium text-foreground shadow-sm backdrop-blur-xl transition-colors hover:border-foreground/30"
+      >
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <Play className="h-3 w-3 translate-x-px fill-current" />
+        </span>
+        Watch intro
+      </button>
 
-      {/* Video Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-          <div
-            ref={modalRef}
-            className="relative w-full max-w-4xl bg-white dark:bg-gray-900 rounded-xl shadow-2xl overflow-hidden"
-            style={{
-              position: "absolute",
-              left: `calc(50% + ${position.x}px)`,
-              top: `calc(50% + ${position.y}px)`,
-              transform: "translate(-50%, -50%)",
-              cursor: dragging ? "grabbing" : "default",
-            }}
-          >
-            {/* Header (draggable area) */}
-            <div
-              className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700 cursor-move select-none"
-              onMouseDown={onMouseDown}
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="w-full max-w-3xl overflow-hidden rounded-lg border border-hairline bg-background p-0">
+          <div className="flex items-center justify-between border-b border-hairline px-5 py-3.5">
+            <DialogTitle className="font-mono text-eyebrow uppercase text-muted-foreground">
+              {title}
+            </DialogTitle>
+            <DialogPrimitive.Close
+              aria-label="Close"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                {title}
-              </h3>
-              <Button
-                onClick={closeModal}
-                variant="ghost"
-                size="sm"
-                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-              >
-                <X className="w-5 h-5" />
-              </Button>
-            </div>
+              <X className="h-4 w-4" />
+            </DialogPrimitive.Close>
+          </div>
 
-            {/* Video Container */}
-            <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+          <div className="aspect-video w-full bg-black">
+            {open && (
               <iframe
-                src={`https://www.youtube.com/embed/${videoId}?autoplay=1`}
+                src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
                 title={title}
-                className="absolute top-0 left-0 w-full h-full"
-                frameBorder="0"
+                className="h-full w-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
-            </div>
+            )}
           </div>
-        </div>
-      )}
+        </DialogContent>
+      </Dialog>
     </>
   );
-} 
+}

@@ -1,4 +1,3 @@
-import { ThemeProvider } from "@/components/ThemeProvider";
 import { Toaster } from "@/components/ui/toaster";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/not-found";
@@ -14,13 +13,12 @@ function Router() {
   );
 }
 
+// ThemeProvider is mounted once, in main.tsx.
 function App() {
   return (
     <PortfolioProvider>
-      <ThemeProvider>
-        <Router />
-        <Toaster />
-      </ThemeProvider>
+      <Router />
+      <Toaster />
     </PortfolioProvider>
   );
 }

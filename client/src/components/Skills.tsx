@@ -1,57 +1,57 @@
+import { Reveal, Section, SectionHeading } from "@/components/ui/section";
 import useLoadIcons from "../hooks/useLoadIcons";
 import { getIconComponent } from "../lib/utils";
 import { SkillCategories } from "../types";
 
 export default function Skills({ skills }: { skills: SkillCategories[] }) {
   const icons = useLoadIcons();
+  const total = skills.reduce((sum, category) => sum + category.items.length, 0);
 
   return (
-    <section
-      id="skills"
-      className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 scroll-mt-20"
-    >
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Technical Skills
-          </h2>
-          <div className="w-20 h-1 bg-primary-500 mx-auto rounded"></div>
-        </div>
+    <Section id="skills" tone="raised">
+      <SectionHeading
+        id="skills"
+        eyebrow="Stack"
+        title="Skills & technologies"
+        lede={`${total} tools across ${skills.length} disciplines, chosen for building software that has to stay up.`}
+      />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {skills.map((skillCategory, index) => (
-            <div
-              key={index}
-              className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 
-                       transform transition-all duration-300 ease-in-out 
-                       hover:scale-105 hover:shadow-xl hover:bg-primary-50/50 dark:hover:bg-primary-900/20
-                       border border-transparent hover:border-primary-200 dark:hover:border-primary-800"
-            >
-              <div className="flex items-center mb-6">
-                <div
-                  className="w-12 h-12 flex items-center justify-center bg-primary-100 dark:bg-primary-700/30 text-primary-600 dark:text-primary-500 rounded-lg mr-4
-                             transform transition-all duration-300 ease-in-out group-hover:scale-110"
-                >
-                  {getIconComponent(icons, skillCategory.icon, "text-2xl")}
-                </div>
-                <h3 className="font-heading text-xl font-semibold text-gray-900 dark:text-white">
-                  {skillCategory.category}
-                </h3>
+      <dl className="mt-4">
+        {skills.map((category, index) => (
+          <Reveal
+            key={category.category}
+            delay={Math.min(index, 5) * 0.05}
+            className="grid gap-x-12 gap-y-5 border-b border-hairline py-8 md:grid-cols-12"
+          >
+            <dt className="md:col-span-4">
+              <div className="flex items-center gap-3">
+                <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded border border-hairline bg-surface text-primary">
+                  {getIconComponent(icons, category.icon, "h-4 w-4")}
+                </span>
+                <span className="text-base font-medium text-foreground">
+                  {category.category}
+                </span>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {skillCategory.items.map((skill, i) => (
-                  <span
+              <span className="mt-2 block pl-11 font-mono text-eyebrow uppercase text-muted-foreground">
+                {category.items.length} technologies
+              </span>
+            </dt>
+
+            <dd className="md:col-span-8">
+              <ul className="flex flex-wrap gap-2">
+                {category.items.map((skill, i) => (
+                  <li
                     key={i}
-                    className="px-3 py-1.5 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg"
+                    className="rounded border border-hairline bg-surface px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
                   >
-                    {skill}
-                  </span>
+                    {skill.trim()}
+                  </li>
                 ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+              </ul>
+            </dd>
+          </Reveal>
+        ))}
+      </dl>
+    </Section>
   );
 }
