@@ -1,9 +1,9 @@
 // Vercel Serverless Function for booking calendar appointments
 import dotenv from "dotenv";
-import { JWT, OAuth2Client } from "google-auth-library";
-import { GoogleSpreadsheet } from "google-spreadsheet";
+import { OAuth2Client } from "google-auth-library";
 import { google } from "googleapis";
 import nodemailer from "nodemailer";
+import { escapeHtml, owner } from "../../lib/mail.js";
 
 // Configure dotenv
 dotenv.config();
@@ -159,63 +159,6 @@ const createAppointment = async (appointmentDetails) => {
   }
 };
 
-// Google Sheets setup for getting owner info
-const setupGoogleSheets = async () => {
-  try {
-    const sheetId = process.env.GOOGLE_SHEET_ID;
-    const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
-    const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n");
-
-    if (!sheetId || !clientEmail || !privateKey) {
-      return null;
-    }
-
-    const auth = new JWT({
-      email: clientEmail,
-      key: privateKey,
-      scopes: ["https://www.googleapis.com/auth/spreadsheets"],
-    });
-
-    const doc = new GoogleSpreadsheet(sheetId, auth);
-    await auth.authorize();
-    doc.auth = auth;
-    await doc.loadInfo();
-
-    return doc;
-  } catch {
-    return null;
-  }
-};
-
-// Get owner information
-async function getOwnerInfo() {
-  try {
-    const googleSheet = await setupGoogleSheets();
-
-    if (!googleSheet) {
-      return null;
-    }
-
-    const infoSheet = googleSheet.sheetsByTitle["PersonalInfo"];
-    if (!infoSheet) {
-      return null;
-    }
-
-    const rows = await infoSheet.getRows();
-    if (rows.length === 0) {
-      return null;
-    }
-
-    const row = rows[0];
-    return {
-      name: row.get("name"),
-      email: row.get("email"),
-    };
-  } catch {
-    return null;
-  }
-}
-
 // Handler function for Vercel serverless function
 export default async function handler(req, res) {
   // CORS Headers
@@ -266,7 +209,18 @@ export default async function handler(req, res) {
     // If we have a transporter set up, send confirmation email
     try {
       if (transporter) {
-        const ownerInfo = await getOwnerInfo();
+        const ownerInfo = owner;
+        const safe = {
+          name: escapeHtml(name),
+          email: escapeHtml(email),
+          subject: escapeHtml(subject),
+          description: escapeHtml(description),
+        };
+        const zone = { timeZone: "Asia/Karachi" };
+        const day = new Date(startTime).toLocaleDateString("en-GB", { ...zone, dateStyle: "full" });
+        const time = (iso) =>
+          new Date(iso).toLocaleTimeString("en-US", { ...zone, hour: "numeric", minute: "2-digit" });
+        const when = `${time(startTime)} - ${time(endTime)} (Pakistan time, UTC+5)`;
         // Email to the person who booked
         const clientMailOptions = {
           from: process.env.EMAIL_USER,
@@ -279,7 +233,7 @@ export default async function handler(req, res) {
               </h2>
               
               <p style="margin: 15px 0; font-size: 16px; color: #333;">
-                Hello ${name},
+                Hello ${safe.name},
               </p>
               
               <p style="margin: 15px 0; font-size: 16px; color: #333;">
@@ -287,15 +241,9 @@ export default async function handler(req, res) {
               </p>
               
               <div style="background-color: #f9f9f9; padding: 15px; border-left: 4px solid #3498db; border-radius: 5px; margin: 20px 0;">
-                <p style="margin: 5px 0; font-size: 15px;"><strong>Subject:</strong> ${subject}</p>
-                <p style="margin: 5px 0; font-size: 15px;"><strong>Date:</strong> ${new Date(
-                  startTime
-                ).toLocaleDateString()}</p>
-                <p style="margin: 5px 0; font-size: 15px;"><strong>Time:</strong> ${new Date(
-                  startTime
-                ).toLocaleTimeString()} - ${new Date(
-            endTime
-          ).toLocaleTimeString()}</p>
+                <p style="margin: 5px 0; font-size: 15px;"><strong>Subject:</strong> ${safe.subject}</p>
+                <p style="margin: 5px 0; font-size: 15px;"><strong>Date:</strong> ${day}</p>
+                <p style="margin: 5px 0; font-size: 15px;"><strong>Time:</strong> ${when}</p>
                 ${
                   appointment.hangoutLink
                     ? `<p style="margin: 5px 0; font-size: 15px;"><strong>Meeting Link:</strong> <a href="${appointment.hangoutLink}">${appointment.hangoutLink}</a></p>`
@@ -338,16 +286,10 @@ export default async function handler(req, res) {
                 </p>
                 
                 <div style="background-color: #f9f9f9; padding: 15px; border-left: 4px solid #3498db; border-radius: 5px; margin: 20px 0;">
-                  <p style="margin: 5px 0; font-size: 15px;"><strong>Contact:</strong> ${name} (${email})</p>
-                  <p style="margin: 5px 0; font-size: 15px;"><strong>Subject:</strong> ${subject}</p>
-                  <p style="margin: 5px 0; font-size: 15px;"><strong>Date:</strong> ${new Date(
-                    startTime
-                  ).toLocaleDateString()}</p>
-                  <p style="margin: 5px 0; font-size: 15px;"><strong>Time:</strong> ${new Date(
-                    startTime
-                  ).toLocaleTimeString()} - ${new Date(
-              endTime
-            ).toLocaleTimeString()}</p>
+                  <p style="margin: 5px 0; font-size: 15px;"><strong>Contact:</strong> ${safe.name} (${safe.email})</p>
+                  <p style="margin: 5px 0; font-size: 15px;"><strong>Subject:</strong> ${safe.subject}</p>
+                  <p style="margin: 5px 0; font-size: 15px;"><strong>Date:</strong> ${day}</p>
+                  <p style="margin: 5px 0; font-size: 15px;"><strong>Time:</strong> ${when}</p>
                   ${
                     appointment.hangoutLink
                       ? `<p style="margin: 5px 0; font-size: 15px;"><strong>Meeting Link:</strong> <a href="${appointment.hangoutLink}">${appointment.hangoutLink}</a></p>`
@@ -355,7 +297,7 @@ export default async function handler(req, res) {
                   }
                   ${
                     description
-                      ? `<p style="margin: 15px 0; font-size: 15px;"><strong>Description:</strong><br>${description}</p>`
+                      ? `<p style="margin: 15px 0; font-size: 15px;"><strong>Description:</strong><br>${safe.description}</p>`
                       : ""
                   }
                 </div>

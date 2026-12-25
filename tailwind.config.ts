@@ -11,19 +11,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        display: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        // `heading` kept as an alias so any stray usage resolves to the display face.
-        heading: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
-      },
-      fontSize: {
-        // Editorial display scale — tight leading, negative tracking.
-        "display-sm": ["2.5rem", { lineHeight: "1.05", letterSpacing: "-0.025em" }],
-        "display-md": ["3.25rem", { lineHeight: "1.02", letterSpacing: "-0.03em" }],
-        "display-lg": ["4.25rem", { lineHeight: "0.98", letterSpacing: "-0.035em" }],
-        "display-xl": ["5.5rem", { lineHeight: "0.94", letterSpacing: "-0.04em" }],
-        eyebrow: ["0.6875rem", { lineHeight: "1", letterSpacing: "0.14em" }],
+        sans: ['"Public Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', '"Public Sans"', 'ui-sans-serif', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -66,6 +55,7 @@ export default {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
+        signal: "hsl(var(--signal))",
         success: {
           DEFAULT: "hsl(var(--success))",
           foreground: "hsl(var(--success-foreground))",
@@ -100,6 +90,7 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        marquee: { to: { transform: "translateX(-50%)" } },
         "fade-up": {
           from: { opacity: "0", transform: "translateY(12px)" },
           to: { opacity: "1", transform: "none" },
@@ -108,6 +99,7 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        marquee: "marquee 40s linear infinite",
         "fade-up": "fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },

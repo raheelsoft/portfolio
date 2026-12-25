@@ -1,26 +1,20 @@
 import { Toaster } from "@/components/ui/toaster";
+import CaseStudy from "@/pages/CaseStudy";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/not-found";
+import { MotionConfig } from "framer-motion";
 import { Route, Switch } from "wouter";
-import { PortfolioProvider } from "./hooks/usePortfolioData";
-
-function Router() {
-  return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
 
 // ThemeProvider is mounted once, in main.tsx.
-function App() {
+export default function App() {
   return (
-    <PortfolioProvider>
-      <Router />
+    <MotionConfig reducedMotion="user">
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/work/:slug" component={CaseStudy} />
+        <Route component={NotFound} />
+      </Switch>
       <Toaster />
-    </PortfolioProvider>
+    </MotionConfig>
   );
 }
-
-export default App;
