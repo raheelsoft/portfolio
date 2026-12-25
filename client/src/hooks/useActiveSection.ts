@@ -4,20 +4,16 @@ import { useEffect, useState } from "react";
  * Sections the navbar can highlight, in document order. Keep this in sync
  * with the nav items in Navbar.tsx.
  */
-export const SECTION_IDS = ["work", "services", "process", "about", "experience", "stack", "contact"] as const;
+export const SECTION_IDS = ["work", "services", "process", "about", "experience", "contact"] as const;
 
 /** Distance from the top of the viewport that counts as "under the header". */
 const HEADER_LINE = 96;
 
 /**
- * Tracks which section is currently under the header.
- *
- * An IntersectionObserver is used purely as the trigger — it fires only when a
- * section edge crosses the header band, so nothing runs on the main thread in
- * between. The active section is then resolved from all section positions:
- * the last one whose top has passed the header line. Resolving over every
- * section (rather than only the intersecting ones) keeps the answer correct
- * when two sections straddle the band at once.
+ * Tracks which section is currently under the header: the last one whose top
+ * has passed the header line. It follows scroll events rather than an
+ * IntersectionObserver, which stays silent when a jump (such as "Back to top")
+ * skips from one spot with no section in the band to another.
  */
 export function useActiveSection() {
   const [activeSection, setActiveSection] = useState<string>("");
@@ -38,13 +34,9 @@ export function useActiveSection() {
       setActiveSection(current);
     };
 
-    const observer = new IntersectionObserver(resolve, {
-      rootMargin: `-${HEADER_LINE}px 0px -60% 0px`,
-      threshold: 0,
-    });
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    resolve();
+    window.addEventListener("scroll", resolve, { passive: true });
+    return () => window.removeEventListener("scroll", resolve);
   }, []);
 
   return activeSection;

@@ -5,7 +5,7 @@ React 18, TypeScript, Vite, Tailwind CSS and framer-motion. A static site.
 ## Editing content
 
 All text, projects, experience and skills are in `client/src/data/portfolio.ts`. Edit that file and redeploy.
-To show a photo, put it in `client/public/` and set `profile.photo`.
+The photos (`profile.photo`, `profile.avatar`) and the CV (`profile.resumeUrl`) are files in `client/public/`.
 
 Each entry in `projects` gets its own page at `/work/<slug>`.
 

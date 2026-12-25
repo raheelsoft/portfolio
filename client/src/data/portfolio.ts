@@ -13,8 +13,7 @@ export const profile = {
   availability: "Open to remote senior and lead roles",
   notice: "15 days",
   hours: "Full overlap with Europe, mornings with US Eastern",
-  resumeUrl:
-    "https://docs.google.com/document/d/1o9a-T66n2FYIuuAO2AU_IRy8sreLC5RQ/edit?usp=sharing&ouid=108189051477076596909&rtpof=true&sd=true",
+  resumeUrl: "/Raheel-Butt-CV.pdf",
   /** Files in client/public. */
   photo: "/raheel.jpg",
   avatar: "/raheel-avatar.jpg",

@@ -27,6 +27,13 @@ export function Hero() {
     <section aria-label="Introduction" className="py-10 sm:py-16">
       <div className="container grid items-center gap-10 lg:grid-cols-[1fr_1.05fr]">
         <div>
+          <motion.a {...rise(0)} href="#contact" className="mb-6 inline-flex items-center gap-3 rounded-full border-2 border-success bg-success/10 px-5 py-2.5 text-base font-semibold shadow-sm transition-transform hover:-translate-y-0.5 sm:text-lg">
+            <span aria-hidden className="relative flex h-3 w-3 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75 motion-reduce:hidden" />
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-success" />
+            </span>
+            Open to remote roles
+          </motion.a>
           <motion.p {...rise(0)} className="flex items-center gap-3 text-muted-foreground">
             <img src={profile.avatar} alt="" width={56} height={56} className="h-14 w-14 rounded-full border-2 border-signal object-cover" />
             {profile.name}, {profile.title}
