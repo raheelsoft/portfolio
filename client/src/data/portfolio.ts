@@ -20,7 +20,7 @@ export const profile = {
 };
 
 export const socials = [
-  { label: "GitHub", href: "https://github.com/buttraheel6pro" },
+  { label: "GitHub", href: "https://github.com/raheelsoft" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/raheel-butt-fullstack-ai-engineer" },
   { label: "Medium", href: "https://medium.com/@buttraheel6" },
 ] as const;
