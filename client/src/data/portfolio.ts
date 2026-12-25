@@ -345,31 +345,30 @@ export const steps = [
   { title: "Release and handover", text: "Automated deployment, monitoring, alerts and notes the next engineer can use." },
 ];
 
+/**
+ * The pricing table. Put your rates in `price`; it is the big line in each column.
+ */
 export const engagements = [
-  {
-    title: "Full-time role", when: "Senior or lead, remote", highlight: true,
-    text: "I join your team and own architecture and delivery.",
-    points: ["Back end, web, mobile and the cloud under them", "Technical direction, code review and mentoring", "Full working day overlap with Europe", "15 days notice"],
-    cta: "Talk about a role",
-  },
-  {
-    title: "Fixed-scope project", when: "Scoped up front", highlight: false,
-    text: "A feature, an MVP, an admin panel or an integration, shipped with a handover.",
-    points: ["Written scope and milestones before work starts", "Next.js, React Native and NestJS builds", "Auth, payments and monitoring where needed", "Automated deployment"],
-    cta: "Ask for a quote",
-  },
-  {
-    title: "Part-time engagement", when: "A few days a week", highlight: false,
-    text: "Senior engineering help without a full-time hire.",
-    points: ["Architecture review and a delivery plan", "Sprint leadership and code review", "Hands-on work on the hard parts", "Hiring and interview support"],
-    cta: "Discuss part-time work",
-  },
-  {
-    title: "Support", when: "As needed", highlight: false,
-    text: "Help with a product that is already live.",
-    points: ["Bug fixing and performance work", "CI/CD and release pipelines", "Security checks and hardening", "Logging, alerting and runbooks"],
-    cta: "Ask for support",
-  },
+  { id: "role", title: "Full-time role", price: "Salary", unit: "agreed for the role", text: "I join your team and own architecture and delivery.", cta: "Talk about a role", highlight: true },
+  { id: "project", title: "Fixed-scope project", price: "Fixed quote", unit: "per project", text: "A feature, MVP, admin panel or integration with a handover.", cta: "Ask for a quote", highlight: false },
+  { id: "parttime", title: "Part-time", price: "Monthly", unit: "rate on request", text: "Senior engineering help without a full-time hire.", cta: "Discuss part-time", highlight: false },
+  { id: "support", title: "Support", price: "Hourly", unit: "rate on request", text: "Help with a product that is already live.", cta: "Ask for support", highlight: false },
+] as const;
+
+type Plan = (typeof engagements)[number]["id"];
+
+/** A string is shown as text; true is a tick and false is a dash. */
+export const comparison: { label: string; values: Record<Plan, string | boolean> }[] = [
+  { label: "Time commitment", values: { role: "Full time", project: "Until delivered", parttime: "A few days a week", support: "As needed" } },
+  { label: "Start", values: { role: "15 days notice", project: "Agreed with the plan", parttime: "Agreed on the call", support: "Agreed on the call" } },
+  { label: "Architecture and system design", values: { role: true, project: true, parttime: true, support: false } },
+  { label: "Hands-on back end, web and mobile", values: { role: true, project: true, parttime: true, support: true } },
+  { label: "Written scope and milestones", values: { role: false, project: true, parttime: false, support: false } },
+  { label: "CI/CD and cloud setup", values: { role: true, project: true, parttime: true, support: true } },
+  { label: "Code review and mentoring", values: { role: true, project: false, parttime: true, support: false } },
+  { label: "Team leadership", values: { role: true, project: false, parttime: true, support: false } },
+  { label: "Bug fixing and performance", values: { role: true, project: false, parttime: true, support: true } },
+  { label: "Logging, alerts and runbooks", values: { role: true, project: true, parttime: true, support: true } },
 ];
 
 export const specialties = ["Node.js and NestJS APIs", "Next.js web apps", "React Native apps", "Admin dashboards and CRMs", "Headless CMS", "AWS and DevOps", "Payment integrations", "AI agent workflows"];

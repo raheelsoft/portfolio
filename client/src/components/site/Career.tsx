@@ -1,36 +1,15 @@
-import { engagements, experience, markets, skillGroups, specialties, steps } from "@/data/portfolio";
+import { experience, markets, skillGroups, specialties, steps } from "@/data/portfolio";
 import { spotlight } from "@/lib/spotlight";
 import { cn } from "@/lib/utils";
-import { openWhatsapp } from "@/lib/whatsapp";
 import { AnimatePresence, motion, useScroll } from "framer-motion";
-import { Check } from "lucide-react";
 import { useRef, useState } from "react";
+import Pricing from "./Pricing";
 import { Reveal, Section } from "./Reveal";
 
 export function Services() {
   return (
-    <Section id="services" title="Ways to work together" lede="As a hire, or on a defined piece of work. Terms are agreed to fit what you need.">
-      <ul>
-        {engagements.map((e) => (
-          <li key={e.title} className="border-t border-hairline">
-            <Reveal className="grid gap-5 py-10 lg:grid-cols-[1fr_1.2fr_auto] lg:gap-10">
-              <div>
-                <h3 className="text-3xl font-semibold">{e.title}</h3>
-                <p className="numeral mt-1 font-semibold">{e.when}</p>
-              </div>
-              <div>
-                <p className="text-lg">{e.text}</p>
-                <ul className="mt-3 grid gap-x-6 gap-y-2 text-muted-foreground sm:grid-cols-2">
-                  {e.points.map((p) => <li key={p} className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-success" />{p}</li>)}
-                </ul>
-              </div>
-              <button onClick={() => openWhatsapp(`Hi Raheel, I would like to talk about: ${e.title}.`)} className={cn("self-start", e.highlight ? "btn-accent" : "btn-outline")}>
-                {e.cta}
-              </button>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
+    <Section id="services" title="Pricing and ways to work together" lede="Compare the four options side by side. Every one starts with a short call.">
+      <Pricing />
 
       <ul className="mt-8 flex flex-wrap gap-2" aria-label="Specialties">
         {specialties.map((s) => <li key={s}><a href="#contact" className="block rounded-md border border-hairline px-4 py-2 text-sm font-medium transition-colors hover:border-foreground">{s}</a></li>)}

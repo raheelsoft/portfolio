@@ -28,7 +28,7 @@ function Browser({ url, children }: { url: string; children: ReactNode }) {
 
 function Phone({ children }: { children: ReactNode }) {
   return (
-    <div className="screen w-[172px] rounded-[2rem] bg-[#0d1526] p-[6px] shadow-[0_30px_50px_-16px_rgb(0_0_0/0.55)]">
+    <div className="screen w-[184px] rounded-[2rem] bg-[#0d1526] p-[6px] shadow-[0_30px_50px_-16px_rgb(0_0_0/0.55)]">
       <div className="relative h-[344px] overflow-hidden rounded-[1.65rem] bg-background text-left">
         <span className="absolute left-1/2 top-1.5 h-4 w-14 -translate-x-1/2 rounded-full bg-[#0d1526]" />
         {children}
@@ -151,7 +151,7 @@ export function GiftScreen() {
           <p className="mt-4 text-sm font-semibold">Happy birthday</p>
           <p className="text-[10px] text-white/70">Video message attached</p>
         </motion.div>
-        <div className="mt-2 flex gap-1.5"><Pill tone="amber">Birthday</Pill><Pill tone="blue">Thank you</Pill><Pill tone="green">Eid</Pill></div>
+        <div className="mt-2 flex justify-between gap-0.5 [&>span]:whitespace-nowrap [&>span]:px-1 [&>span]:text-[9px]"><Pill tone="amber">Birthday</Pill><Pill tone="blue">Thank you</Pill><Pill tone="green">New Year</Pill></div>
         <motion.p className="mt-2 flex items-center gap-1.5 rounded-lg bg-emerald-100 px-2 py-1.5 text-[10px] font-semibold text-emerald-800" animate={{ opacity: [0, 1, 1, 0], y: [6, 0, 0, -3] }} transition={forever(4, 1)}>
           <Check className="h-3 w-3" /> Gift delivered
         </motion.p>

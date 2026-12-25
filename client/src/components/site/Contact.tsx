@@ -107,14 +107,14 @@ export default function Contact() {
   return (
     <>
       <Section id="contact" title="Book a call or send a message" lede="Both go straight to my WhatsApp.">
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.8fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[1fr_1.8fr]">
           <dl className="space-y-5">
             <div><dt className="text-muted-foreground">WhatsApp</dt><dd><a className="text-link" href={whatsappLink("Hi Raheel, ")} target="_blank" rel="noopener noreferrer">{profile.phone}</a></dd></div>
             <div><dt className="text-muted-foreground">Email</dt><dd><a className="text-link break-all" href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
             <div><dt className="text-muted-foreground">LinkedIn</dt><dd><a className="text-link" href={socials[1].href} target="_blank" rel="noopener noreferrer">{profile.name}</a></dd></div>
             <div><dt className="text-muted-foreground">Based in</dt><dd>{profile.location}</dd></div>
           </dl>
-          <div className="panel p-5 sm:p-7">
+          <div className="panel min-w-0 p-3 sm:p-7">
             <div role="tablist" aria-label="Contact method" className="mb-6 inline-flex gap-1 rounded-md border border-hairline p-1">
               {([["book", "Book a call"], ["message", "Send a message"]] as const).map(([id, label]) => (
                 <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={cn("relative rounded-md px-4 py-2 text-sm font-medium", tab === id ? "text-primary-foreground" : "text-muted-foreground")}>

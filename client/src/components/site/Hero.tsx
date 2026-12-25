@@ -1,7 +1,7 @@
 import { capabilities, LensId, lenses, metrics, profile, projects, socials, Tag } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { animate, AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { Download } from "lucide-react";
+import { Bot, CreditCard, Download, Layers, MousePointerClick } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { DashboardScreen, Devices, GiftScreen, PipelineScreen } from "./Screens";
 
@@ -10,6 +10,8 @@ const SHOWN: Record<LensId, { main: () => JSX.Element; phone?: () => JSX.Element
   payments: { main: DashboardScreen, phone: GiftScreen },
   ai: { main: PipelineScreen },
 };
+
+const LENS_ICON = { fullstack: Layers, payments: CreditCard, ai: Bot };
 
 export function Hero() {
   const [lensId, setLensId] = useState<LensId>("fullstack");
@@ -52,17 +54,25 @@ export function Hero() {
 
         <motion.div {...rise(0.2)} className="ink relative overflow-hidden rounded-2xl p-5 sm:p-8">
           <div aria-hidden className="blueprint absolute inset-0" />
-          <div role="group" aria-label="Show my work as" className="relative mb-6 flex flex-wrap gap-1">
-            {lenses.map((l) => (
-              <button key={l.id} onClick={() => setLensId(l.id)} aria-pressed={l.id === lensId} className={cn("relative rounded-md px-3.5 py-2 text-sm font-semibold transition-colors", l.id === lensId ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>
-                {l.id === lensId && <motion.span layoutId="lens" className="absolute inset-0 rounded-md bg-signal" />}
-                <span className="relative">{l.label}</span>
-              </button>
-            ))}
+          <p id="lens-label" className="relative mb-2 flex items-center gap-2 font-display text-lg font-semibold">
+            <MousePointerClick aria-hidden className="h-5 w-5 text-signal" />
+            Pick what you are hiring for
+          </p>
+          <div role="tablist" aria-labelledby="lens-label" className="relative mb-6 grid grid-cols-3 gap-2">
+            {lenses.map((l) => {
+              const on = l.id === lensId;
+              const Icon = LENS_ICON[l.id];
+              return (
+                <button key={l.id} role="tab" aria-selected={on} onClick={() => setLensId(l.id)} className={cn("flex flex-col items-center justify-start gap-2 rounded-lg border-2 px-2 py-3 text-center text-[13px] font-semibold leading-tight transition-[transform,background-color,border-color] sm:text-sm", on ? "border-signal bg-signal text-[#101c33] shadow-lg" : "border-input bg-surface text-foreground hover:-translate-y-0.5 hover:border-signal")}>
+                  <Icon aria-hidden className="h-5 w-5" />
+                  {l.label}
+                </button>
+              );
+            })}
           </div>
           <div aria-hidden className="relative flex justify-center overflow-hidden">
             <AnimatePresence mode="wait">
-              <motion.div key={lensId} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.35 }} className="h-[180px] w-[280px] [&>div]:origin-top-left [&>div]:scale-[0.46] sm:h-[312px] sm:w-[480px] sm:[&>div]:scale-[0.8] lg:h-[250px] lg:w-[384px] lg:[&>div]:scale-[0.64] xl:h-[312px] xl:w-[480px] xl:[&>div]:scale-[0.8]">
+              <motion.div key={lensId} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.35 }} className="h-[160px] w-[246px] [&>div]:origin-top-left [&>div]:scale-[0.41] min-[380px]:h-[180px] min-[380px]:w-[280px] min-[380px]:[&>div]:scale-[0.46] sm:h-[312px] sm:w-[480px] sm:[&>div]:scale-[0.8] lg:h-[250px] lg:w-[384px] lg:[&>div]:scale-[0.64] xl:h-[312px] xl:w-[480px] xl:[&>div]:scale-[0.8]">
                 <Devices {...SHOWN[lensId]} />
               </motion.div>
             </AnimatePresence>
@@ -70,8 +80,8 @@ export function Hero() {
           <ol key={lens.id} aria-label="Path of a request" className="relative mt-5 flex flex-wrap items-center gap-y-2 border-t border-hairline pt-4 text-sm">
             {lens.nodes.map((node, i) => (
               <motion.li key={node.name} title={node.note} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.12 }} className="flex items-center">
-                {i > 0 && <span aria-hidden className="mx-2 h-px w-4 bg-signal" />}
                 {node.name}
+                {i < lens.nodes.length - 1 && <span aria-hidden className="mx-2 h-px w-4 bg-signal" />}
               </motion.li>
             ))}
           </ol>
