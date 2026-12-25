@@ -13,6 +13,12 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 
+/** Also drops any "#section" from the address, so a reload stays at the top. */
+function backToTop() {
+  window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+  window.scrollTo({ top: 0 });
+}
+
 export default function Footer() {
   return (
     <footer className="ink border-t border-hairline pb-24 pt-14">
@@ -35,7 +41,7 @@ export default function Footer() {
       </div>
       <div className="container mt-10 flex justify-between border-t border-hairline pt-5 text-sm text-muted-foreground">
         <p>{profile.name}, {new Date().getFullYear()}</p>
-        <button className="text-link" onClick={() => window.scrollTo({ top: 0 })}>Back to top</button>
+        <button className="text-link" onClick={backToTop}>Back to top</button>
       </div>
     </footer>
   );
