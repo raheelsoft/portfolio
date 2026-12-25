@@ -288,24 +288,6 @@ export const projects: Project[] = [
     stack: ["GitHub Actions", "Bash", "Terraform", "AWS"],
   },
   {
-    slug: "waltz-ai",
-    hue: 300,
-    title: "Waltz-AI Landing Page Platform",
-    domain: "Freelance",
-    period: "Sep 2024 – Present",
-    tags: ["Web", "AI", "CMS", "API"],
-    role: "Full-stack engineer",
-    summary: "AI-generated landing pages for marketers, with payments, analytics and A/B testing.",
-    flow: ["Prompt", "AI draft", "Editor", "Publish", "Analytics"],
-    work: [
-      "Led front-end development of the page generator built on GrapesJS.",
-      "Integrated Stripe for subscriptions and one-time payments.",
-      "Built API services with FastAPI, plus email campaigns, lead capture and Matomo analytics.",
-    ],
-    result: "Supported 500+ generated landing pages in the first quarter.",
-    stack: ["Next.js", "React", "Redux", "GrapesJS", "FastAPI", "Supabase", "PostgreSQL", "Stripe", "OpenAI"],
-  },
-  {
     slug: "git-extension",
     hue: 140,
     title: "Git Extension",
@@ -404,7 +386,7 @@ export const experience = [
 ];
 
 export const skillGroups = [
-  { name: "Languages and back end", skills: ["TypeScript", "JavaScript", "Node.js", "NestJS", "Express.js", "REST", "GraphQL", "Prisma", "TypeORM", "Kafka", "BullMQ", "Event-driven design", "Strapi", "Python", "FastAPI"] },
+  { name: "Languages and back end", skills: ["TypeScript", "JavaScript", "Node.js", "NestJS", "Express.js", "REST", "GraphQL", "Prisma", "TypeORM", "Kafka", "BullMQ", "Event-driven design", "Strapi"] },
   { name: "Front end and mobile", skills: ["React", "Next.js", "React Native", "Redux", "React Query", "Tailwind CSS", "HTML", "CSS"] },
   { name: "Data", skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Supabase"] },
   { name: "Cloud and DevOps", skills: ["AWS Lambda", "SQS", "SNS", "EC2", "RDS", "S3", "SSM", "CloudWatch", "CodePipeline", "Docker", "Terraform", "GitHub Actions", "Jenkins", "Nginx", "Cloudflare"] },

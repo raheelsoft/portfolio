@@ -5,15 +5,48 @@ import { AnimatePresence, motion, useScroll } from "framer-motion";
 import { useRef, useState } from "react";
 import { Reveal, Section } from "./Reveal";
 
+const facts = [
+  ["Roles", "Senior or lead: back end, full-stack, AI engineering"],
+  ["Notice", `${profile.notice}`],
+  ["Hours", profile.hours],
+];
+
+/** Loud on purpose: the first thing a hiring team needs to know. */
+export function OpenTo() {
+  return (
+    <section id="services" aria-labelledby="services-title" className="bg-signal py-14 text-[#101c33] sm:py-20">
+      <div className="container">
+        <Reveal>
+          <h2 id="services-title" className="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+            Open to <span className="whitespace-nowrap">full-time</span> remote roles
+          </h2>
+          <dl className="mt-8 grid gap-4 md:grid-cols-3">
+            {facts.map(([k, v]) => (
+              <div key={k} className="rounded-xl bg-[#101c33] p-6 text-white">
+                <dt className="text-sm font-semibold text-signal">{k}</dt>
+                <dd className="mt-2 font-display text-xl font-semibold">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a href="#contact" className="btn bg-[#101c33] text-white hover:-translate-y-0.5">Talk about a role</a>
+            <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">Download CV</a>
+            <span className="font-medium">Selected projects welcome too.</span>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 export function Services() {
   return (
-    <Section id="services" title="Open to full-time remote roles" lede={`Senior or lead work in back end, full-stack and AI engineering, plus selected projects. ${profile.notice} notice.`}>
+    <Section id="process" title="From first call to release">
       <ul className="flex flex-wrap gap-2" aria-label="Specialties">
         {specialties.map((s) => <li key={s}><a href="#contact" className="block rounded-md border border-hairline px-4 py-2 text-sm font-medium transition-colors hover:border-foreground">{s}</a></li>)}
       </ul>
-      <p className="mt-4 text-muted-foreground">Working with teams in {markets.join(", ")}.</p>
+      <p className="mb-12 mt-4 text-muted-foreground">Working with teams in {markets.join(", ")}.</p>
 
-      <h3 id="process" className="mb-6 mt-20 scroll-mt-24 text-2xl font-semibold tracking-tight sm:text-4xl">From first call to release</h3>
       <ol className="grid gap-x-6 gap-y-8 md:grid-cols-4">
         {steps.map((s, i) => (
           <li key={s.title} className="relative">

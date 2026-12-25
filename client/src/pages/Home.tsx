@@ -1,5 +1,5 @@
 import { About, Background, ProofBand } from "@/components/site/About";
-import { Experience, Services, Stack } from "@/components/site/Career";
+import { Experience, OpenTo, Services, Stack } from "@/components/site/Career";
 import Contact, { Closing, WhatsappButton } from "@/components/site/Contact";
 import Footer from "@/components/site/Footer";
 import { Hero, Proof } from "@/components/site/Hero";
@@ -22,6 +22,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <OpenTo />
         <Proof onPick={setFilter} />
         <Work filter={filter} setFilter={setFilter} />
         <Services />

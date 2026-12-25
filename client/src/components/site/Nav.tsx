@@ -9,8 +9,8 @@ import { flushSync } from "react-dom";
 import { Link } from "wouter";
 
 const ITEMS = [
-  ["work", "Work"],
   ["services", "Open to"],
+  ["work", "Work"],
   ["process", "Process"],
   ["about", "About"],
   ["experience", "Experience"],

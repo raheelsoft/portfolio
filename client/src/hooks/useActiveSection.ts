@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
  * Sections the navbar can highlight, in document order. Keep this in sync
  * with the nav items in Navbar.tsx.
  */
-export const SECTION_IDS = ["work", "services", "process", "about", "experience", "contact"] as const;
+export const SECTION_IDS = ["services", "work", "process", "about", "experience", "contact"] as const;
 
 /** Distance from the top of the viewport that counts as "under the header". */
 const HEADER_LINE = 96;

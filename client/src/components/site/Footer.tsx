@@ -23,7 +23,7 @@ export default function Footer() {
           <p className="mt-4 text-sm text-muted-foreground">Working with teams in {markets.join(", ")}.</p>
         </div>
         <Column title="Navigate">
-          {[["work", "Work"], ["services", "Open to"], ["process", "Process"], ["about", "About"], ["experience", "Experience"], ["contact", "Contact"]].map(([id, label]) => <li key={id}><a href={`/#${id}`}>{label}</a></li>)}
+          {[["services", "Open to"], ["work", "Work"], ["process", "Process"], ["about", "About"], ["experience", "Experience"], ["contact", "Contact"]].map(([id, label]) => <li key={id}><a href={`/#${id}`}>{label}</a></li>)}
           <li><a href="/work">Case studies</a></li>
         </Column>
         <Column title="Contact">
