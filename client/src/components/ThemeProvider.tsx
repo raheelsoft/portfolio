@@ -18,13 +18,6 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const STORAGE_KEY = "theme";
 
-function systemTheme(): Theme {
-  return typeof window !== "undefined" &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
 function storedTheme(): Theme | null {
   try {
     const value = localStorage.getItem(STORAGE_KEY);
@@ -35,12 +28,11 @@ function storedTheme(): Theme | null {
 }
 
 /**
- * Follows the OS colour scheme until the visitor picks a side, then
- * remembers that choice. The initial class is applied by an inline script
- * in index.html so there is no flash before hydration.
+ * Dark unless the visitor has picked light. The initial class is applied by an
+ * inline script in index.html so there is no flash before hydration.
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => storedTheme() ?? systemTheme());
+  const [theme, setTheme] = useState<Theme>(() => storedTheme() ?? "dark");
 
   // Apply the resolved theme to the document.
   useEffect(() => {
@@ -48,15 +40,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.classList.toggle("dark", theme === "dark");
     root.style.colorScheme = theme;
   }, [theme]);
-
-  // Track the OS preference for as long as the visitor has not chosen one.
-  useEffect(() => {
-    if (storedTheme()) return;
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e: MediaQueryListEvent) => setTheme(e.matches ? "dark" : "light");
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
-  }, []);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {

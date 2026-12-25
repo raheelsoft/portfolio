@@ -1,13 +1,15 @@
-import { About } from "@/components/site/About";
+import { About, Background, ProofBand } from "@/components/site/About";
 import { Experience, Services, Stack } from "@/components/site/Career";
-import Contact from "@/components/site/Contact";
+import Contact, { Closing } from "@/components/site/Contact";
 import Footer from "@/components/site/Footer";
 import { Hero, Proof } from "@/components/site/Hero";
 import Nav from "@/components/site/Nav";
-import Work from "@/components/site/Work";
-import { useEffect } from "react";
+import Work, { Filter } from "@/components/site/Work";
+import { useEffect, useState } from "react";
 
 export default function Home() {
+  const [filter, setFilter] = useState<Filter>("All");
+
   // Arriving from a case study with "/#section" in the address.
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -20,13 +22,16 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Proof />
-        <Work />
+        <Proof onPick={setFilter} />
+        <Work filter={filter} setFilter={setFilter} />
         <Services />
-        <Experience />
-        <Stack />
+        <ProofBand />
         <About />
+        <Stack />
+        <Experience />
+        <Background />
         <Contact />
+        <Closing />
       </main>
       <Footer />
     </>

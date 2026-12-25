@@ -1,6 +1,6 @@
 # Raheel Butt: portfolio
 
-React 18, TypeScript, Vite, Tailwind CSS and framer-motion, with Vercel serverless functions for the contact form and call booking.
+React 18, TypeScript, Vite, Tailwind CSS and framer-motion. A static site.
 
 ## Editing content
 
@@ -13,18 +13,11 @@ Each entry in `projects` gets its own page at `/work/<slug>`.
 
 ```bash
 npm install
-npm run dev     # site on http://localhost:3000, API on :5001
+npm run dev     # http://localhost:3000
 npm run check   # type check
 npm run build
 ```
 
-## Environment variables
+## Contact and booking
 
-Copy `.env.example` to `.env`.
-
-| Variable | Used for |
-| --- | --- |
-| `EMAIL_USER`, `EMAIL_PASSWORD` | Gmail account and app password that send mail |
-| `OWNER_EMAIL` | Where messages and booking notices go |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, `GOOGLE_TOKEN_JSON` | Google Calendar booking (visit `/auth/google` once to create the token) |
-| `MEETING_DURATION` | Call length in minutes |
+There is no server. Both forms open WhatsApp with the message typed, to `profile.whatsapp`.

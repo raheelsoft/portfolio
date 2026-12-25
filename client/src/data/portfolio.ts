@@ -97,14 +97,17 @@ export const stackTicker = [
   "GitHub Actions", "Stripe", "Strapi", "GraphQL", "Claude Code",
 ];
 
-export const focus = [
-  { title: "Back ends", text: "Node.js and NestJS services, REST and GraphQL APIs, queues." },
-  { title: "Web and mobile", text: "React, Next.js and React Native with one language across." },
-  { title: "Cloud", text: "AWS, Terraform, CI/CD, monitoring and security hardening." },
-  { title: "Leadership", text: "Leading cross-functional teams since 2022." },
+export const capabilities: { title: string; text: string; tag: Tag }[] = [
+  { title: "Web platforms", text: "React and Next.js products and public sites.", tag: "Web" },
+  { title: "Mobile apps", text: "React Native apps sharing one API and language.", tag: "Mobile" },
+  { title: "Admin dashboards", text: "Role-based panels, approvals and CRM workflows.", tag: "Dashboard" },
+  { title: "Headless CMS", text: "Strapi and content systems that staff publish from.", tag: "CMS" },
+  { title: "Back-end APIs", text: "NestJS and Node.js services with payments and queues.", tag: "API" },
+  { title: "AI features", text: "LLM integrations and agent workflows.", tag: "AI" },
 ];
 
-export type Tag = "Web" | "Mobile" | "AI" | "DevOps";
+export const TAGS = ["Web", "Mobile", "Dashboard", "CMS", "API", "AI", "DevOps"] as const;
+export type Tag = (typeof TAGS)[number];
 
 export interface Project {
   slug: string;
@@ -112,6 +115,8 @@ export interface Project {
   domain: string;
   period: string;
   featured?: boolean;
+  /** Colour of this project's artwork, as a hue from 0 to 360. */
+  hue: number;
   tags: Tag[];
   summary: string;
   role?: string;
@@ -125,11 +130,12 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "digital-gifting",
+    hue: 345,
     title: "Digital Gifting Platform",
     domain: "Fintech and e-commerce",
     period: "Oct 2024 – Present",
     featured: true,
-    tags: ["Web", "Mobile"],
+    tags: ["Web", "Mobile", "Dashboard", "CMS", "API"],
     role: "Team lead and full-stack engineer",
     summary: "Send, receive and track digital gifts in real time, with real money behind each one.",
     flow: ["Mobile app", "API", "SQS", "Lambda", "Stripe"],
@@ -145,11 +151,12 @@ export const projects: Project[] = [
   },
   {
     slug: "real-estate-crm",
+    hue: 168,
     title: "Real Estate CRM",
     domain: "Real estate",
     period: "Jun 2026 – Present",
     featured: true,
-    tags: ["Web"],
+    tags: ["Web", "Dashboard", "API"],
     role: "Back-end and full-stack engineer",
     summary: "A brokerage CRM covering leads, listings, viewings, attendance and leave.",
     flow: ["Lead", "Routing", "Agent", "Viewing", "Portals"],
@@ -163,11 +170,12 @@ export const projects: Project[] = [
   },
   {
     slug: "hospital-operations",
+    hue: 205,
     title: "Hospital Operations Platform",
     domain: "Healthcare",
     period: "Jul 2021 – Jan 2023",
     featured: true,
-    tags: ["Web", "Mobile"],
+    tags: ["Web", "Mobile", "Dashboard", "API"],
     role: "Architecture owner, team lead from 2022",
     summary: "Attendance, vehicle workshop and accommodation maintenance for one healthcare client.",
     flow: ["Face or QR", "Geofence", "API", "Records"],
@@ -182,6 +190,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ticket-to-release",
+    hue: 262,
     title: "Ticket-to-Release Pipeline for AI Agents",
     domain: "AI engineering",
     period: "Sep 2026 – Present",
@@ -199,11 +208,12 @@ export const projects: Project[] = [
   },
   {
     slug: "e-procurement",
+    hue: 32,
     title: "E-Procurement Platform",
     domain: "Enterprise",
     period: "Jan 2023 – Jun 2024",
     featured: true,
-    tags: ["Web"],
+    tags: ["Web", "Dashboard", "API"],
     role: "Team lead",
     summary: "Purchase requests, bidding and multi-level approvals, synced with the ERP.",
     flow: ["Request", "Bids", "Approvals", "Sage 300"],
@@ -217,10 +227,11 @@ export const projects: Project[] = [
   },
   {
     slug: "lab-reports",
+    hue: 190,
     title: "DigiLab Laboratory Report Management",
     domain: "Healthcare",
     period: "Jun 2024 – Oct 2024",
-    tags: ["Web"],
+    tags: ["Web", "Dashboard"],
     role: "Team lead",
     summary: "Digitized the full lab report lifecycle for a clinical client.",
     flow: ["Upload", "Review", "Approve", "Archive"],
@@ -234,6 +245,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aws-delivery",
+    hue: 22,
     title: "AWS CI/CD and Security Automation",
     domain: "DevOps",
     period: "Aug 2026 – Present",
@@ -249,10 +261,11 @@ export const projects: Project[] = [
   },
   {
     slug: "sandseekers",
+    hue: 44,
     title: "Sandseekers Public Website",
     domain: "Web and content",
     period: "Aug 2026 – Jan 2027",
-    tags: ["Web"],
+    tags: ["Web", "CMS"],
     summary: "A public-facing website with its content managed in a headless CMS.",
     flow: ["Editor", "Strapi", "Website"],
     work: ["Built the public website and connected it to Strapi."],
@@ -260,6 +273,7 @@ export const projects: Project[] = [
   },
   {
     slug: "developer-tooling",
+    hue: 230,
     title: "Developer Tooling and Automation",
     domain: "DevOps",
     period: "Sep 2024 – Present",
@@ -275,10 +289,11 @@ export const projects: Project[] = [
   },
   {
     slug: "waltz-ai",
+    hue: 300,
     title: "Waltz-AI Landing Page Platform",
     domain: "Freelance",
     period: "Sep 2024 – Present",
-    tags: ["Web", "AI"],
+    tags: ["Web", "AI", "CMS", "API"],
     role: "Full-stack engineer",
     summary: "AI-generated landing pages for marketers, with payments, analytics and A/B testing.",
     flow: ["Prompt", "AI draft", "Editor", "Publish", "Analytics"],
@@ -292,6 +307,7 @@ export const projects: Project[] = [
   },
   {
     slug: "git-extension",
+    hue: 140,
     title: "Git Extension",
     domain: "DevOps",
     period: "Jun 2023 – Sep 2023",
@@ -306,10 +322,11 @@ export const projects: Project[] = [
   },
   {
     slug: "truepartner",
+    hue: 215,
     title: "TruePartner Lead Generation",
     domain: "Lead generation",
     period: "Jan 2021 – Jul 2021",
-    tags: ["Web"],
+    tags: ["Web", "Dashboard", "API"],
     role: "React developer",
     summary: "A lead-generation product with a React interface and a Chrome extension.",
     flow: ["Extension", "API", "Dashboard"],
@@ -328,12 +345,44 @@ export const steps = [
   { title: "Release and handover", text: "Automated deployment, monitoring, alerts and notes the next engineer can use." },
 ];
 
-export const services = [
-  { title: "Back-end and API engineering", text: "Service design, data modelling, queues and integrations in Node.js and NestJS." },
-  { title: "Full-stack product delivery", text: "A feature or product from schema to interface, web or mobile." },
-  { title: "Cloud and delivery pipelines", text: "AWS setup, Terraform, CI/CD, observability and security hardening." },
-  { title: "Technical leadership", text: "Architecture, code review standards, mentoring and delivery planning." },
-  { title: "AI-assisted engineering", text: "LLM integrations and agent workflows that fit how your team already ships." },
+export const engagements = [
+  {
+    title: "Full-time role", when: "Senior or lead, remote", highlight: true,
+    text: "I join your team and own architecture and delivery.",
+    points: ["Back end, web, mobile and the cloud under them", "Technical direction, code review and mentoring", "Full working day overlap with Europe", "15 days notice"],
+    cta: "Talk about a role",
+  },
+  {
+    title: "Fixed-scope project", when: "Scoped up front", highlight: false,
+    text: "A feature, an MVP, an admin panel or an integration, shipped with a handover.",
+    points: ["Written scope and milestones before work starts", "Next.js, React Native and NestJS builds", "Auth, payments and monitoring where needed", "Automated deployment"],
+    cta: "Ask for a quote",
+  },
+  {
+    title: "Part-time engagement", when: "A few days a week", highlight: false,
+    text: "Senior engineering help without a full-time hire.",
+    points: ["Architecture review and a delivery plan", "Sprint leadership and code review", "Hands-on work on the hard parts", "Hiring and interview support"],
+    cta: "Discuss part-time work",
+  },
+  {
+    title: "Support", when: "As needed", highlight: false,
+    text: "Help with a product that is already live.",
+    points: ["Bug fixing and performance work", "CI/CD and release pipelines", "Security checks and hardening", "Logging, alerting and runbooks"],
+    cta: "Ask for support",
+  },
+];
+
+export const specialties = ["Node.js and NestJS APIs", "Next.js web apps", "React Native apps", "Admin dashboards and CRMs", "Headless CMS", "AWS and DevOps", "Payment integrations", "AI agent workflows"];
+
+export const markets = ["UAE, Saudi Arabia and the Gulf", "UK and Europe", "USA and Canada"];
+
+export const proof = [
+  { figure: "$150K", title: "Yearly savings a client reported", text: "From faster lab turnaround after digitizing laboratory reports." },
+  { figure: "3–5%", title: "Monthly error rate", text: "Down from about 30% after introducing SNS-based logging and alerting." },
+  { figure: "25 days", title: "To clear technical debt", text: "About 190 days of SonarQube-estimated debt, through debugging and refactoring." },
+  { figure: "6 months", title: "From start to live", text: "Led a cross-functional team that launched a high-stakes application on deadline." },
+  { figure: "18 months", title: "Three connected systems", text: "Attendance, workshop and maintenance platforms for one healthcare client." },
+  { figure: "2022", title: "Leading teams since", text: "Cross-functional teams across healthcare, procurement and fintech." },
 ];
 
 export const experience = [
@@ -413,7 +462,11 @@ export const education = [
 export const faqs = [
   { q: "Do you work remotely?", a: "Yes. I have worked remotely with clients in Europe, North America and the Gulf." },
   { q: "Which hours can you overlap?", a: "A full working day with Europe and the mornings with US Eastern. I am in Lahore, UTC+5." },
-  { q: "When can you start?", a: "My notice period is 15 days." },
+  { q: "When can you start?", a: "My notice period for a full-time role is 15 days." },
   { q: "What roles are you looking for?", a: "Senior or lead roles in back end, full-stack and AI engineering." },
+  { q: "How does a piece of work start?", a: "With a call. After that you get a written plan with scope, architecture, risks and milestones." },
+  { q: "Do you build mobile apps?", a: "Yes, with React Native, so the app, the web and the API share one language." },
+  { q: "Can you lead a team?", a: "Yes. I have led cross-functional teams since 2022 and I mentor engineers on design, testing and review." },
+  { q: "What happens after release?", a: "Monitoring, alerts and notes the next engineer can use. Ongoing support can be arranged." },
   { q: "Which languages do you speak?", a: "English at a professional level, and Urdu and Punjabi natively." },
 ];

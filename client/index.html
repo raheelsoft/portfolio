@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,8 +14,7 @@
     <meta property="og:description" content="Back ends, web and mobile apps, AWS infrastructure and AI delivery pipelines." />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#101a33" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0c0916" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,11 +31,7 @@
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem("theme");
-          var dark =
-            stored === "dark" ||
-            (stored !== "light" &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var dark = localStorage.getItem("theme") !== "light";
           document.documentElement.classList.toggle("dark", dark);
           document.documentElement.style.colorScheme = dark ? "dark" : "light";
         } catch (e) {}

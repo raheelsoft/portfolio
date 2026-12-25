@@ -2,64 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Palette: drafting paper and cobalt ink by day, blueprint navy by night.
-   Amber is reserved for things in motion: the packets moving through diagrams. */
+/* Ink plum by night (the default), warm paper by day. Violet leads and coral
+   marks anything in motion. Each project also carries its own hue. */
 :root {
-  --background: 218 31% 95%;
-  --foreground: 221 51% 16%;
+  --background: 40 33% 97%;
+  --foreground: 253 40% 12%;
   --surface: 0 0% 100%;
-  --surface-raised: 218 40% 98%;
-  --hairline: 219 26% 83%;
-  --muted: 218 28% 90%;
-  --muted-foreground: 220 20% 35%;
-  --primary: 231 72% 48%;
+  --surface-raised: 40 30% 99%;
+  --hairline: 252 18% 87%;
+  --muted: 250 24% 93%;
+  --muted-foreground: 252 14% 38%;
+  --primary: 255 78% 56%;
   --primary-foreground: 0 0% 100%;
-  --signal: 34 90% 50%;
-  --secondary: 218 28% 90%;
-  --secondary-foreground: 221 51% 16%;
-  --accent: 225 50% 93%;
-  --accent-foreground: 221 51% 16%;
+  --signal: 12 92% 58%;
+  --secondary: 250 24% 93%;
+  --secondary-foreground: 253 40% 12%;
+  --accent: 255 70% 94%;
+  --accent-foreground: 253 40% 12%;
   --card: 0 0% 100%;
-  --card-foreground: 221 51% 16%;
+  --card-foreground: 253 40% 12%;
   --popover: 0 0% 100%;
-  --popover-foreground: 221 51% 16%;
+  --popover-foreground: 253 40% 12%;
   --destructive: 0 68% 45%;
   --destructive-foreground: 0 0% 100%;
-  --success: 170 76% 27%;
+  --success: 160 70% 30%;
   --success-foreground: 0 0% 100%;
-  --border: 219 26% 83%;
-  --input: 219 22% 74%;
-  --ring: 231 72% 48%;
+  --border: 252 18% 87%;
+  --input: 252 16% 78%;
+  --ring: 255 78% 56%;
   --radius: 0.75rem;
 }
 
 .dark {
   color-scheme: dark;
-  --background: 223 52% 11%;
-  --foreground: 220 44% 94%;
-  --surface: 223 46% 15%;
-  --surface-raised: 223 43% 18%;
-  --hairline: 222 32% 26%;
-  --muted: 223 40% 19%;
-  --muted-foreground: 220 24% 72%;
-  --primary: 229 100% 78%;
-  --primary-foreground: 224 60% 12%;
-  --signal: 36 92% 65%;
-  --secondary: 223 40% 19%;
-  --secondary-foreground: 220 44% 94%;
-  --accent: 224 40% 22%;
-  --accent-foreground: 220 44% 94%;
-  --card: 223 46% 15%;
-  --card-foreground: 220 44% 94%;
-  --popover: 223 46% 15%;
-  --popover-foreground: 220 44% 94%;
-  --destructive: 0 78% 70%;
-  --destructive-foreground: 224 60% 12%;
-  --success: 170 55% 58%;
-  --success-foreground: 224 60% 12%;
-  --border: 222 32% 26%;
-  --input: 222 28% 36%;
-  --ring: 229 100% 78%;
+  --background: 253 40% 6%;
+  --foreground: 250 40% 96%;
+  --surface: 253 32% 10%;
+  --surface-raised: 253 30% 13%;
+  --hairline: 253 24% 20%;
+  --muted: 253 26% 15%;
+  --muted-foreground: 250 18% 70%;
+  --primary: 255 100% 74%;
+  --primary-foreground: 253 60% 9%;
+  --signal: 12 100% 67%;
+  --secondary: 253 26% 15%;
+  --secondary-foreground: 250 40% 96%;
+  --accent: 255 34% 18%;
+  --accent-foreground: 250 40% 96%;
+  --card: 253 32% 10%;
+  --card-foreground: 250 40% 96%;
+  --popover: 253 32% 10%;
+  --popover-foreground: 250 40% 96%;
+  --destructive: 0 80% 70%;
+  --destructive-foreground: 253 60% 9%;
+  --success: 158 64% 56%;
+  --success-foreground: 253 60% 9%;
+  --border: 253 24% 20%;
+  --input: 253 22% 30%;
+  --ring: 255 100% 74%;
 }
 
 @layer base {
@@ -80,6 +80,36 @@
   .panel { @apply rounded-xl border border-hairline bg-surface; }
   .chip { @apply rounded-full border border-hairline px-3 py-1 text-[13px] text-muted-foreground; }
   .text-link { @apply font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary; }
+  .headline {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(175deg, hsl(var(--foreground)) 45%, hsl(var(--primary)));
+    padding-bottom: 0.08em;
+  }
+  .numeral {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(120deg, hsl(var(--primary)), hsl(var(--signal)));
+  }
+  /* A soft light that follows the pointer across a card (see lib/spotlight). */
+  .spotlight { position: relative; isolation: isolate; }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--hue, 255) 90% 65% / 0.22), transparent 70%);
+  }
+  .spotlight:hover::before { opacity: 1; }
+  .aurora {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    animation: drift 18s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes drift { to { transform: translate3d(8vw, 6vh, 0) scale(1.25); } }
   .blueprint {
     background-image: radial-gradient(hsl(var(--foreground) / 0.13) 1px, transparent 1px);
     background-size: 22px 22px;
