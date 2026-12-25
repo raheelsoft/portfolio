@@ -57,21 +57,21 @@ export default function Nav() {
       aria-current={active === id ? "true" : undefined}
       className={cn("relative rounded-full px-3 py-1.5 text-[15px] transition-colors hover:text-foreground", active === id ? "text-foreground" : "text-muted-foreground")}
     >
-      {active === id && <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-accent" />}
+      {active === id && <motion.span layoutId="nav-pill" className="absolute inset-x-3 -bottom-0.5 h-0.5 bg-signal" />}
       {label}
     </a>
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-background/85 backdrop-blur">
-      <div className="container flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="font-display text-lg font-extrabold" onClick={() => window.scrollTo({ top: 0 })}>
+    <header className="ink sticky top-0 z-40 border-b border-hairline">
+      <div className="container flex h-[4.5rem] items-center justify-between gap-4">
+        <Link href="/" className="font-display text-xl font-semibold" onClick={() => window.scrollTo({ top: 0 })}>
           {profile.name}
         </Link>
         <nav aria-label="Sections" className="isolate hidden items-center gap-1 lg:flex">{ITEMS.map(link)}</nav>
         <div className="flex items-center gap-2">
           <ThemeButton />
-          <a href="/#contact" className="btn-primary !hidden !h-10 sm:!inline-flex">Book a call</a>
+          <a href="/#contact" className="btn-accent !hidden !h-10 sm:!inline-flex">Book a call</a>
           <button className="grid h-10 w-10 place-items-center rounded-full border border-input lg:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu">
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>

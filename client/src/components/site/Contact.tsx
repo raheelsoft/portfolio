@@ -115,10 +115,10 @@ export default function Contact() {
             <div><dt className="text-muted-foreground">Based in</dt><dd>{profile.location}</dd></div>
           </dl>
           <div className="panel p-5 sm:p-7">
-            <div role="tablist" aria-label="Contact method" className="mb-6 inline-flex gap-1 rounded-full border border-hairline p-1">
+            <div role="tablist" aria-label="Contact method" className="mb-6 inline-flex gap-1 rounded-md border border-hairline p-1">
               {([["book", "Book a call"], ["message", "Send a message"]] as const).map(([id, label]) => (
-                <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={cn("relative rounded-full px-4 py-2 text-sm font-medium", tab === id ? "text-primary-foreground" : "text-muted-foreground")}>
-                  {tab === id && <motion.span layoutId="contact-tab" className="absolute inset-0 rounded-full bg-primary" />}
+                <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={cn("relative rounded-md px-4 py-2 text-sm font-medium", tab === id ? "text-primary-foreground" : "text-muted-foreground")}>
+                  {tab === id && <motion.span layoutId="contact-tab" className="absolute inset-0 rounded-md bg-primary" />}
                   <span className="relative">{label}</span>
                 </button>
               ))}
@@ -134,19 +134,29 @@ export default function Contact() {
 /** The closing banner above the footer. */
 export function Closing() {
   return (
-    <section aria-label="Start a conversation" className="relative overflow-hidden bg-[linear-gradient(120deg,#5b34e6,#8b3fd9_45%,#e2546b)] py-20 text-white sm:py-28">
+    <section aria-label="Start a conversation" className="ink py-20 sm:py-28">
       <div className="container">
-        <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="max-w-3xl text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-7xl">
+        <motion.h2 initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="max-w-3xl text-5xl font-semibold leading-[0.98] tracking-tight sm:text-7xl">
           Let's build yours next.
         </motion.h2>
-        <p className="mt-5 max-w-xl text-lg text-white/90">The quickest start is a short call about what you are hiring for or building.</p>
+        <p className="mt-5 max-w-xl text-lg text-muted-foreground">The quickest start is a short call about what you are hiring for or building.</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#contact" className="btn bg-white text-[#2a1670] hover:opacity-90">Book a call</a>
-          <a href={whatsappLink("Hi Raheel, ")} target="_blank" rel="noopener noreferrer" className="btn border border-white/60 hover:bg-white/10">
+          <a href="#contact" className="btn-accent">Book a call</a>
+          <a href={whatsappLink("Hi Raheel, ")} target="_blank" rel="noopener noreferrer" className="btn-outline">
             <MessageCircle className="h-4 w-4" /> Message on WhatsApp
           </a>
         </div>
       </div>
     </section>
+  );
+}
+
+/** Always within reach, bottom right. */
+export function WhatsappButton() {
+  return (
+    <a href={whatsappLink("Hi Raheel, ")} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="group fixed bottom-5 right-5 z-30 flex h-14 items-center gap-2 rounded-full bg-[#25c35e] px-4 font-semibold text-[#06210f] shadow-lg transition-transform hover:scale-105">
+      <MessageCircle className="h-6 w-6" />
+      <span className="hidden group-hover:inline group-focus-visible:inline">Chat on WhatsApp</span>
+    </a>
   );
 }

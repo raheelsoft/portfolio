@@ -8,7 +8,7 @@ import { Reveal, Section } from "./Reveal";
 
 export function ProofBand() {
   return (
-    <div className="dark bg-[#0c0916] text-foreground">
+    <div className="ink">
       <Section id="proof" title="Delivery, measured" lede="Outcomes from the work.">
         <dl className="grid gap-px overflow-hidden rounded-3xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
           {proof.map((p, i) => (
@@ -16,8 +16,8 @@ export function ProofBand() {
               <Reveal delay={i * 0.07}>
                 <dt className="sr-only">{p.title}</dt>
                 <dd>
-                  <span className="numeral block font-display text-5xl font-extrabold sm:text-6xl">{p.figure}</span>
-                  <span className="mt-4 block font-display text-xl font-bold">{p.title}</span>
+                  <span className="numeral block font-display text-5xl font-semibold sm:text-6xl">{p.figure}</span>
+                  <span className="mt-4 block font-display text-xl font-semibold">{p.title}</span>
                   <span className="mt-2 block text-[15px] text-muted-foreground">{p.text}</span>
                 </dd>
               </Reveal>
@@ -36,24 +36,23 @@ const links = [
 ];
 
 const get = [
-  "7+ years building software, from Android to cloud architecture",
-  "Fintech, healthcare, procurement and real estate domain experience",
-  "Someone who designs the system and also writes it",
-  "Mentoring and code review that raise the rest of the team",
+  ["Design and build", "The person who draws the architecture also writes the code."],
+  ["Modern stack", "TypeScript, NestJS, Next.js, React Native and AWS."],
+  ["A stronger team", "Code review and mentoring that raise everyone's work."],
 ];
 
 function IdCard() {
   const initials = profile.name.split(" ").map((w) => w[0]).join("");
   const rows = [["Role", profile.title], ["Company", profile.company], ["Based in", "Lahore, UTC+5"], ["Notice", profile.notice]];
   return (
-    <motion.div whileHover={{ rotate: 0, y: -6 }} initial={{ rotate: 2.5 }} className="panel mx-auto w-full max-w-sm overflow-hidden shadow-2xl shadow-primary/20">
+    <motion.div whileHover={{ y: -6 }} className="panel mx-auto w-full max-w-sm overflow-hidden">
       {profile.photo ? (
         <img src={profile.photo} alt={profile.name} className="aspect-square w-full object-cover" />
       ) : (
-        <div aria-hidden className="grid aspect-[4/3] place-items-center font-display text-8xl font-extrabold text-white" style={{ background: "radial-gradient(circle at 20% 20%, #8f70ff, transparent 60%), radial-gradient(circle at 85% 85%, #ff6b57, transparent 60%), #241a52" }}>{initials}</div>
+        <div aria-hidden className="grid aspect-[4/3] place-items-center font-display text-8xl font-semibold text-white" style={{ background: "#122443" }}>{initials}</div>
       )}
       <div className="p-5">
-        <p className="font-display text-2xl font-extrabold">{profile.name}</p>
+        <p className="font-display text-2xl font-semibold">{profile.name}</p>
         <dl className="mt-3 divide-y divide-hairline text-[15px]">
           {rows.map(([k, v]) => <div key={k} className="flex justify-between gap-4 py-2"><dt className="text-muted-foreground">{k}</dt><dd className="font-medium">{v}</dd></div>)}
         </dl>
@@ -76,7 +75,7 @@ export function About() {
                     <span className="chip">{l.tag}</span>
                     <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
                   </span>
-                  <span className="mt-8 flex items-start gap-2 font-display text-2xl font-extrabold">
+                  <span className="mt-8 flex items-start gap-2 font-display text-2xl font-semibold">
                     {i === 0 && <BadgeCheck className="mt-1 h-6 w-6 shrink-0 text-success" />}{l.title}
                   </span>
                   <span className="mt-2 text-muted-foreground">{l.text}</span>
@@ -87,30 +86,27 @@ export function About() {
         </ul>
       </Section>
 
-      <Section id="about" title="The engineer behind the work">
-        <div className="grid items-start gap-10 lg:grid-cols-[22rem_1fr_1fr]">
-          <Reveal><IdCard /></Reveal>
-          <Reveal delay={0.1}>
-            <div className="space-y-4 text-lg">
+      <Section id="about" title="You talk to the person who builds it.">
+        <div className="grid items-start gap-12 lg:grid-cols-[1fr_22rem]">
+          <Reveal>
+            <div className="grid gap-8 text-lg text-muted-foreground md:grid-cols-2">
               <p>I am a senior full-stack engineer and technical lead. I build payment, real-time and AI-enabled systems, mostly in TypeScript.</p>
-              {more && (
-                <>
-                  <p className="text-muted-foreground">I started on Android in 2019, moved through React into full-stack work at Pikes Soft, and have led cross-functional teams since 2022.</p>
-                  <p className="text-muted-foreground">Today I own architecture and technical direction there: service design, AWS infrastructure, delivery pipelines and security.</p>
-                </>
-              )}
+              <p>I started on Android in 2019, moved through React into full-stack work, and have led cross-functional teams since 2022.</p>
+              {more && <p className="md:col-span-2">Today I own architecture and technical direction at {profile.company}: service design, AWS infrastructure, delivery pipelines and security. I work with teams in English, with a full working day of overlap with Europe.</p>}
             </div>
-            <button onClick={() => setMore(!more)} aria-expanded={more} className="btn-outline mt-5">{more ? "Read less" : "Read more"}</button>
+            <button onClick={() => setMore(!more)} aria-expanded={more} className="text-link mt-5">{more ? "Read less" : "Read more"}</button>
+            <h3 className="sr-only">What you get</h3>
+            <ul className="mt-12 grid gap-8 sm:grid-cols-3">
+              {get.map(([title, text]) => (
+                <li key={title} className="border-t-2 border-foreground pt-4">
+                  <p className="font-display text-xl font-semibold">{title}</p>
+                  <p className="mt-2 text-muted-foreground">{text}</p>
+                </li>
+              ))}
+            </ul>
+            <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-10"><Download className="h-4 w-4" /> Download CV</a>
           </Reveal>
-          <Reveal delay={0.2}>
-            <div className="panel bg-accent p-6">
-              <h3 className="text-xl font-bold">What you get</h3>
-              <ol className="mt-3 divide-y divide-hairline">
-                {get.map((g, i) => <li key={g} className="flex gap-4 py-3"><span className="numeral font-display font-extrabold">{i + 1}</span>{g}</li>)}
-              </ol>
-              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 w-full"><Download className="h-4 w-4" /> Download CV</a>
-            </div>
-          </Reveal>
+          <Reveal delay={0.15}><IdCard /></Reveal>
         </div>
       </Section>
     </>
@@ -127,7 +123,7 @@ export function Background() {
             <ul className="space-y-4">
               {education.map((e) => (
                 <li key={e.degree} className="panel p-6">
-                  <p className="font-display text-xl font-bold">{e.degree}</p>
+                  <p className="font-display text-xl font-semibold">{e.degree}</p>
                   <p className="text-muted-foreground">{e.school}, {e.period}</p>
                 </li>
               ))}
@@ -148,13 +144,13 @@ export function Background() {
       <section id="faq" aria-labelledby="faq-title" className="py-16 sm:py-24">
         <div className="container grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <h2 id="faq-title" className="text-3xl font-extrabold tracking-tight sm:text-5xl">Answers before you ask</h2>
+            <h2 id="faq-title" className="text-3xl font-semibold tracking-tight sm:text-5xl">Answers before you ask</h2>
             <p className="mt-3 text-lg text-muted-foreground">What hiring teams and founders raise on a first call.</p>
           </div>
           <Accordion type="single" collapsible defaultValue={faqs[0].q} className="space-y-3">
             {faqs.map((f) => (
               <AccordionItem key={f.q} value={f.q} className="rounded-2xl border border-hairline bg-surface px-5 data-[state=open]:border-primary data-[state=open]:bg-accent">
-                <AccordionTrigger className="text-left font-display text-lg font-bold hover:no-underline">{f.q}</AccordionTrigger>
+                <AccordionTrigger className="text-left font-display text-lg font-semibold hover:no-underline">{f.q}</AccordionTrigger>
                 <AccordionContent className="text-base text-muted-foreground">{f.a}</AccordionContent>
               </AccordionItem>
             ))}

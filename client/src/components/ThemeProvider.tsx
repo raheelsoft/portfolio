@@ -28,11 +28,11 @@ function storedTheme(): Theme | null {
 }
 
 /**
- * Dark unless the visitor has picked light. The initial class is applied by an
+ * Light unless the visitor has picked dark. The initial class is applied by an
  * inline script in index.html so there is no flash before hydration.
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => storedTheme() ?? "dark");
+  const [theme, setTheme] = useState<Theme>(() => storedTheme() ?? "light");
 
   // Apply the resolved theme to the document.
   useEffect(() => {

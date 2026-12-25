@@ -2,65 +2,98 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Ink plum by night (the default), warm paper by day. Violet leads and coral
-   marks anything in motion. Each project also carries its own hue. */
-:root {
-  --background: 40 33% 97%;
-  --foreground: 253 40% 12%;
+/* White paper, navy ink and a marigold accent. `.ink` turns any block into a
+   navy band; `.screen` keeps the drawn product screens light in every theme. */
+:root,
+.screen {
+  --background: 0 0% 100%;
+  --foreground: 218 40% 11%;
   --surface: 0 0% 100%;
-  --surface-raised: 40 30% 99%;
-  --hairline: 252 18% 87%;
-  --muted: 250 24% 93%;
-  --muted-foreground: 252 14% 38%;
-  --primary: 255 78% 56%;
+  --surface-raised: 216 33% 97%;
+  --hairline: 216 20% 88%;
+  --muted: 216 33% 96%;
+  --muted-foreground: 218 14% 36%;
+  --primary: 217 62% 20%;
   --primary-foreground: 0 0% 100%;
-  --signal: 12 92% 58%;
-  --secondary: 250 24% 93%;
-  --secondary-foreground: 253 40% 12%;
-  --accent: 255 70% 94%;
-  --accent-foreground: 253 40% 12%;
+  --signal: 34 92% 54%;
+  --link: 28 85% 33%;
+  --secondary: 216 33% 96%;
+  --secondary-foreground: 218 40% 11%;
+  --accent: 216 33% 96%;
+  --accent-foreground: 218 40% 11%;
   --card: 0 0% 100%;
-  --card-foreground: 253 40% 12%;
+  --card-foreground: 218 40% 11%;
   --popover: 0 0% 100%;
-  --popover-foreground: 253 40% 12%;
+  --popover-foreground: 218 40% 11%;
   --destructive: 0 68% 45%;
   --destructive-foreground: 0 0% 100%;
-  --success: 160 70% 30%;
+  --success: 158 70% 28%;
   --success-foreground: 0 0% 100%;
-  --border: 252 18% 87%;
-  --input: 252 16% 78%;
-  --ring: 255 78% 56%;
-  --radius: 0.75rem;
+  --border: 216 20% 88%;
+  --input: 216 18% 78%;
+  --ring: 217 62% 35%;
+  --radius: 0.5rem;
 }
 
 .dark {
   color-scheme: dark;
-  --background: 253 40% 6%;
-  --foreground: 250 40% 96%;
-  --surface: 253 32% 10%;
-  --surface-raised: 253 30% 13%;
-  --hairline: 253 24% 20%;
-  --muted: 253 26% 15%;
-  --muted-foreground: 250 18% 70%;
-  --primary: 255 100% 74%;
-  --primary-foreground: 253 60% 9%;
-  --signal: 12 100% 67%;
-  --secondary: 253 26% 15%;
-  --secondary-foreground: 250 40% 96%;
-  --accent: 255 34% 18%;
-  --accent-foreground: 250 40% 96%;
-  --card: 253 32% 10%;
-  --card-foreground: 250 40% 96%;
-  --popover: 253 32% 10%;
-  --popover-foreground: 250 40% 96%;
+  --background: 219 45% 8%;
+  --foreground: 40 30% 97%;
+  --surface: 219 40% 12%;
+  --surface-raised: 217 44% 22%;
+  --hairline: 217 30% 30%;
+  --muted: 217 40% 22%;
+  --muted-foreground: 215 26% 78%;
+  --primary: 36 95% 62%;
+  --primary-foreground: 218 60% 10%;
+  --signal: 36 95% 62%;
+  --link: 36 95% 68%;
+  --secondary: 217 40% 22%;
+  --secondary-foreground: 40 30% 97%;
+  --accent: 217 40% 22%;
+  --accent-foreground: 40 30% 97%;
+  --card: 217 46% 19%;
+  --card-foreground: 40 30% 97%;
+  --border: 217 30% 30%;
+  --input: 217 26% 44%;
+  --ring: 36 95% 62%;
+  --success: 158 55% 62%;
+  --popover: 219 40% 12%;
+  --popover-foreground: 40 30% 97%;
   --destructive: 0 80% 70%;
-  --destructive-foreground: 253 60% 9%;
-  --success: 158 64% 56%;
-  --success-foreground: 253 60% 9%;
-  --border: 253 24% 20%;
-  --input: 253 22% 30%;
-  --ring: 255 100% 74%;
+  --destructive-foreground: 219 45% 8%;
+  --success-foreground: 219 45% 8%;
 }
+
+.ink {
+  --background: 217 52% 15%;
+  --foreground: 40 30% 97%;
+  --surface: 217 46% 19%;
+  --surface-raised: 217 44% 22%;
+  --hairline: 217 30% 30%;
+  --muted: 217 40% 22%;
+  --muted-foreground: 215 26% 78%;
+  --primary: 36 95% 62%;
+  --primary-foreground: 218 60% 10%;
+  --signal: 36 95% 62%;
+  --link: 36 95% 68%;
+  --secondary: 217 40% 22%;
+  --secondary-foreground: 40 30% 97%;
+  --accent: 217 40% 22%;
+  --accent-foreground: 40 30% 97%;
+  --card: 217 46% 19%;
+  --card-foreground: 40 30% 97%;
+  --border: 217 30% 30%;
+  --input: 217 26% 44%;
+  --ring: 36 95% 62%;
+  --success: 158 55% 62%;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.dark .ink { --background: 217 48% 13%; }
+
+.screen { color: hsl(var(--foreground)); }
 
 @layer base {
   * { @apply border-border; }
@@ -74,44 +107,19 @@
 }
 
 @layer components {
-  .btn { @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-[transform,background-color,border-color,opacity] duration-200 active:scale-[0.97] disabled:opacity-60; }
+  .btn { @apply inline-flex h-12 items-center justify-center gap-2 rounded-md px-6 text-[15px] font-semibold transition-[transform,background-color,border-color,opacity] duration-200 active:scale-[0.98] disabled:opacity-60; }
   .btn-primary { @apply btn bg-primary text-primary-foreground hover:opacity-90; }
-  .btn-outline { @apply btn border border-input text-foreground hover:border-primary hover:bg-surface; }
-  .panel { @apply rounded-xl border border-hairline bg-surface; }
-  .chip { @apply rounded-full border border-hairline px-3 py-1 text-[13px] text-muted-foreground; }
-  .text-link { @apply font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary; }
-  .headline {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(175deg, hsl(var(--foreground)) 45%, hsl(var(--primary)));
-    padding-bottom: 0.08em;
-  }
-  .numeral {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(120deg, hsl(var(--primary)), hsl(var(--signal)));
-  }
-  /* A soft light that follows the pointer across a card (see lib/spotlight). */
-  .spotlight { position: relative; isolation: isolate; }
-  .spotlight::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    opacity: 0;
-    transition: opacity 0.3s;
-    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--hue, 255) 90% 65% / 0.22), transparent 70%);
-  }
-  .spotlight:hover::before { opacity: 1; }
-  .aurora {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(90px);
-    animation: drift 18s ease-in-out infinite alternate;
-    pointer-events: none;
-  }
-  @keyframes drift { to { transform: translate3d(8vw, 6vh, 0) scale(1.25); } }
+  .btn-accent { @apply btn bg-signal hover:-translate-y-0.5; color: #101c33; }
+  .btn-outline { @apply btn border border-input text-foreground hover:border-foreground; }
+  .panel { @apply rounded-lg border border-hairline bg-surface; }
+  .chip { @apply rounded border border-hairline px-2.5 py-1 text-[13px] text-muted-foreground; }
+  .text-link { @apply font-semibold underline decoration-1 underline-offset-[6px] transition-colors; color: hsl(var(--link)); text-decoration-color: hsl(var(--link) / 0.4); }
+  .text-link:hover { text-decoration-color: hsl(var(--link)); }
+  .numeral { color: hsl(var(--link)); }
+  .spotlight { @apply transition-[box-shadow,border-color,transform] duration-300; }
+  .spotlight:hover { border-color: hsl(var(--input)); box-shadow: 0 18px 40px -22px hsl(218 40% 11% / 0.35); }
   .blueprint {
-    background-image: radial-gradient(hsl(var(--foreground) / 0.13) 1px, transparent 1px);
+    background-image: radial-gradient(hsl(var(--foreground) / 0.1) 1px, transparent 1px);
     background-size: 22px 22px;
   }
 }

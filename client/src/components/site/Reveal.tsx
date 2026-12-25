@@ -21,7 +21,7 @@ export function Section({ id, title, lede, children }: { id: string; title: stri
     <section id={id} aria-labelledby={`${id}-title`} className="py-16 sm:py-24">
       <div className="container">
         <Reveal className="mb-10 max-w-2xl">
-          <h2 id={`${id}-title`} className="text-3xl font-extrabold tracking-tight sm:text-[2.75rem] sm:leading-[1.05]">
+          <h2 id={`${id}-title`} className="text-3xl font-semibold tracking-tight sm:text-[2.75rem] sm:leading-[1.05]">
             {title}
           </h2>
           {lede && <p className="mt-3 text-lg text-muted-foreground">{lede}</p>}

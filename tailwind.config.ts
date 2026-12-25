@@ -11,8 +11,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"Public Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['"Bricolage Grotesque"', '"Public Sans"', 'ui-sans-serif', 'sans-serif'],
+        sans: ['Figtree', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', 'Georgia', 'ui-serif', 'serif'],
       },
       borderRadius: {
         lg: "var(--radius)",

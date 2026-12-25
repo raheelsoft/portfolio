@@ -31,7 +31,7 @@ export default function CaseStudy() {
         <article className="mt-8 grid gap-12 lg:grid-cols-[1.7fr_1fr]">
           <Reveal>
             <p className="text-muted-foreground">{project.domain}, {project.period}</p>
-            <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">{project.title}</h1>
+            <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{project.title}</h1>
             <p className="mt-4 max-w-2xl text-xl text-muted-foreground">{project.summary}</p>
             {project.role && <><h2 className="mt-10 text-2xl font-bold">My role</h2><p className="mt-2 text-lg">{project.role}</p></>}
             <h2 className="mt-10 text-2xl font-bold">What was done</h2>

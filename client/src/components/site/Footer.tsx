@@ -15,7 +15,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 
 export default function Footer() {
   return (
-    <footer className="overflow-hidden border-t border-hairline bg-surface pt-14">
+    <footer className="ink border-t border-hairline pb-24 pt-14">
       <div className="container grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <p className="chip inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-success" />{profile.availability}</p>
@@ -40,9 +40,6 @@ export default function Footer() {
         <p>{profile.name}, {new Date().getFullYear()}</p>
         <button className="text-link" onClick={() => window.scrollTo({ top: 0 })}>Back to top</button>
       </div>
-      <p aria-hidden className="numeral mt-4 select-none whitespace-nowrap text-center font-display text-[15.5vw] font-extrabold leading-[0.95] tracking-tight opacity-40">
-        {profile.name}
-      </p>
     </footer>
   );
 }

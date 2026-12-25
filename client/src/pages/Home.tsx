@@ -1,10 +1,11 @@
 import { About, Background, ProofBand } from "@/components/site/About";
 import { Experience, Services, Stack } from "@/components/site/Career";
-import Contact, { Closing } from "@/components/site/Contact";
+import Contact, { Closing, WhatsappButton } from "@/components/site/Contact";
 import Footer from "@/components/site/Footer";
 import { Hero, Proof } from "@/components/site/Hero";
 import Nav from "@/components/site/Nav";
 import Work, { Filter } from "@/components/site/Work";
+import { profile } from "@/data/portfolio";
 import { useEffect, useState } from "react";
 
 export default function Home() {
@@ -19,6 +20,9 @@ export default function Home() {
   return (
     <>
       <a href="#work" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3">Skip to work</a>
+      <p className="ink border-b border-hairline px-4 py-2 text-center text-sm">
+        {profile.availability}. <a href="#contact" className="text-link">Book a call</a>
+      </p>
       <Nav />
       <main>
         <Hero />
@@ -34,6 +38,7 @@ export default function Home() {
         <Closing />
       </main>
       <Footer />
+      <WhatsappButton />
     </>
   );
 }
