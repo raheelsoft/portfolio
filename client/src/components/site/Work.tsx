@@ -70,8 +70,10 @@ const matching = (filter: Filter) =>
 
 export function Ledger({ filter, setFilter, expanded = false }: { filter: Filter; setFilter: (f: Filter) => void; expanded?: boolean }) {
   const [all, setAll] = useState(expanded);
+  // Fewer cards on phones, where they stack into one long column.
+  const [first] = useState(() => (window.matchMedia("(min-width: 640px)").matches ? FIRST : 3));
   const matches = matching(filter);
-  const shown = all ? matches : matches.slice(0, FIRST);
+  const shown = all ? matches : matches.slice(0, first);
   return (
     <>
       <div role="group" aria-label="Filter projects" className="mb-6 flex flex-wrap gap-2">
@@ -92,7 +94,7 @@ export function Ledger({ filter, setFilter, expanded = false }: { filter: Filter
       </motion.ul>
       {!expanded && (
         <div className="mt-6 flex flex-wrap items-center gap-6">
-          {matches.length > FIRST && (
+          {matches.length > first && (
             <button onClick={() => setAll((v) => !v)} className="btn-outline" aria-expanded={all}>
               {all ? "Show fewer" : `Show all ${matches.length} projects`}
             </button>

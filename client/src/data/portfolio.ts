@@ -123,6 +123,9 @@ export interface Project {
   /** Stages a request or a unit of work passes through. */
   flow: string[];
   work: string[];
+  /** Shown on the case study page. */
+  problem?: string;
+  outcome?: string;
   result?: string;
   stack: string[];
 }
@@ -138,6 +141,7 @@ export const projects: Project[] = [
     tags: ["Web", "Mobile", "Dashboard", "CMS", "API"],
     role: "Team lead and full-stack engineer",
     summary: "Send, receive and track digital gifts in real time, with real money behind each one.",
+    problem: "Every gift carries real money, so transactions have to stay correct when traffic peaks.",
     flow: ["Mobile app", "API", "SQS", "Lambda", "Stripe"],
     work: [
       "Designed the database schema and REST APIs for gift transactions, user profiles and redemption.",
@@ -159,6 +163,8 @@ export const projects: Project[] = [
     tags: ["Web", "Dashboard", "API"],
     role: "Back-end and full-stack engineer",
     summary: "A brokerage CRM covering leads, listings, viewings, attendance and leave.",
+    problem: "A property brokerage needs leads, agents, listings, viewings and attendance in one place, with slow follow-ups visible.",
+    outcome: "One system with SLA-tracked lead stages, listings published to Property Finder and Bayut, a web admin and an API for the mobile app.",
     flow: ["Lead", "Routing", "Agent", "Viewing", "Portals"],
     work: [
       "Lead pipeline with state-machine-governed stages, SLA tracking and assignment routing.",
@@ -178,6 +184,7 @@ export const projects: Project[] = [
     tags: ["Web", "Mobile", "Dashboard", "API"],
     role: "Architecture owner, team lead from 2022",
     summary: "Attendance, vehicle workshop and accommodation maintenance for one healthcare client.",
+    problem: "A healthcare client needed attendance that could not be punched by a colleague, and tracked workshop and maintenance requests.",
     flow: ["Face or QR", "Geofence", "API", "Records"],
     work: [
       "Built a React Native attendance app with QR-code and face-recognition check-in on AWS Rekognition, plus geofence validation.",
@@ -197,6 +204,8 @@ export const projects: Project[] = [
     featured: true,
     tags: ["AI", "DevOps"],
     summary: "A Claude Code plugin that carries a tracker ticket all the way to accepted work.",
+    problem: "Work done by AI coding agents needs checks and saved state before it can be trusted to ship.",
+    outcome: "Tickets go from pickup to accepted work through checked stages, run in parallel and resume after a stop.",
     flow: ["Triage", "Plan", "Build", "Review", "Release"],
     work: [
       "Each stage runs in its own agent, with state kept on disk so runs resume.",
@@ -216,6 +225,8 @@ export const projects: Project[] = [
     tags: ["Web", "Dashboard", "API"],
     role: "Team lead",
     summary: "Purchase requests, bidding and multi-level approvals, synced with the ERP.",
+    problem: "Purchase requests, bidding and approvals had to be audit-ready and stay in step with the ERP, within 10 months.",
+    outcome: "Multi-level approvals with vendor, inventory and purchase order data synced to Sage 300 in real time.",
     flow: ["Request", "Bids", "Approvals", "Sage 300"],
     work: [
       "Led the cross-functional team under a 10-month deadline.",
@@ -411,7 +422,6 @@ export const writing = [
 
 export const education = [
   { degree: "BS Information Technology", school: "University of the Punjab", period: "2015 – 2019" },
-  { degree: "Intermediate in Computer Science", school: "Govt. Islamia College Civil Lines, Lahore", period: "2013 – 2015" },
 ];
 
 export const faqs = [

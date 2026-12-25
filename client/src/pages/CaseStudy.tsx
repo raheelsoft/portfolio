@@ -33,12 +33,13 @@ export default function CaseStudy() {
             <p className="text-muted-foreground">{project.domain}, {project.period}</p>
             <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{project.title}</h1>
             <p className="mt-4 max-w-2xl text-xl text-muted-foreground">{project.summary}</p>
+            {project.problem && <><h2 className="mt-10 text-2xl font-bold">The problem</h2><p className="mt-2 max-w-2xl text-lg">{project.problem}</p></>}
             {project.role && <><h2 className="mt-10 text-2xl font-bold">My role</h2><p className="mt-2 text-lg">{project.role}</p></>}
             <h2 className="mt-10 text-2xl font-bold">What was done</h2>
             <ul className="mt-3 max-w-2xl list-disc space-y-3 pl-5 text-lg marker:text-primary">
               {project.work.map((w) => <li key={w}>{w}</li>)}
             </ul>
-            {project.result && <><h2 className="mt-10 text-2xl font-bold">Result</h2><p className="mt-3 rounded-lg bg-accent px-5 py-4 text-lg">{project.result}</p></>}
+            {(project.outcome ?? project.result) && <><h2 className="mt-10 text-2xl font-bold">Outcome</h2><p className="mt-3 rounded-lg bg-accent px-5 py-4 text-lg">{project.outcome ?? project.result}</p></>}
             <h2 className="mt-10 text-2xl font-bold">Built with</h2>
             <ul className="mt-3 flex flex-wrap gap-2">{project.stack.map((s) => <li key={s} className="chip">{s}</li>)}</ul>
           </Reveal>

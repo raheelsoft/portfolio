@@ -14,7 +14,7 @@ const facts = [
 /** Loud on purpose: the first thing a hiring team needs to know. */
 export function OpenTo() {
   return (
-    <section id="services" aria-labelledby="services-title" className="bg-signal py-14 text-[#101c33] sm:py-20">
+    <section id="services" aria-labelledby="services-title" className="border-y border-signal/40 bg-signal/10 py-14 sm:py-20">
       <div className="container">
         <Reveal>
           <h2 id="services-title" className="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
@@ -22,14 +22,14 @@ export function OpenTo() {
           </h2>
           <dl className="mt-8 grid gap-4 md:grid-cols-3">
             {facts.map(([k, v]) => (
-              <div key={k} className="rounded-xl bg-[#101c33] p-6 text-white">
-                <dt className="text-sm font-semibold text-signal">{k}</dt>
+              <div key={k} className="panel border-t-4 !border-t-signal p-6">
+                <dt className="text-sm font-semibold text-muted-foreground">{k}</dt>
                 <dd className="mt-2 font-display text-xl font-semibold">{v}</dd>
               </div>
             ))}
           </dl>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href="#contact" className="btn bg-[#101c33] text-white hover:-translate-y-0.5">Talk about a role</a>
+            <a href="#contact" className="btn-accent">Talk about a role</a>
             <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">Download CV</a>
             <span className="font-medium">Selected projects welcome too.</span>
           </div>
