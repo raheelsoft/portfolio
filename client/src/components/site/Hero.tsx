@@ -28,7 +28,7 @@ export function Hero() {
       <div className="container grid items-center gap-10 lg:grid-cols-[1fr_1.05fr]">
         <div>
           <motion.p {...rise(0)} className="flex items-center gap-3 text-muted-foreground">
-            <span aria-hidden className="h-px w-10 bg-signal" />
+            <img src={profile.avatar} alt="" width={56} height={56} className="h-14 w-14 rounded-full border-2 border-signal object-cover" />
             {profile.name}, {profile.title}
           </motion.p>
           <motion.div {...rise(0.08)} aria-live={timer.playing ? "off" : "polite"} className="flex min-h-[10rem] items-center sm:min-h-[13rem]">

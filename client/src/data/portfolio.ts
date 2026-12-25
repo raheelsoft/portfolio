@@ -15,8 +15,9 @@ export const profile = {
   hours: "Full overlap with Europe, mornings with US Eastern",
   resumeUrl:
     "https://docs.google.com/document/d/1o9a-T66n2FYIuuAO2AU_IRy8sreLC5RQ/edit?usp=sharing&ouid=108189051477076596909&rtpof=true&sd=true",
-  /** Put a file in client/public and set e.g. "/raheel.jpg" to show a photo. */
-  photo: "",
+  /** Files in client/public. */
+  photo: "/raheel.jpg",
+  avatar: "/raheel-avatar.jpg",
 };
 
 export const socials = [
@@ -343,32 +344,6 @@ export const steps = [
   { title: "A written plan", text: "Scope, architecture, risks and milestones on paper before code." },
   { title: "Working milestones", text: "Small releases you can try, with tests and code review from the start." },
   { title: "Release and handover", text: "Automated deployment, monitoring, alerts and notes the next engineer can use." },
-];
-
-/**
- * The pricing table. Put your rates in `price`; it is the big line in each column.
- */
-export const engagements = [
-  { id: "role", title: "Full-time role", price: "Salary", unit: "agreed for the role", text: "I join your team and own architecture and delivery.", cta: "Talk about a role", highlight: true },
-  { id: "project", title: "Fixed-scope project", price: "Fixed quote", unit: "per project", text: "A feature, MVP, admin panel or integration with a handover.", cta: "Ask for a quote", highlight: false },
-  { id: "parttime", title: "Part-time", price: "Monthly", unit: "rate on request", text: "Senior engineering help without a full-time hire.", cta: "Discuss part-time", highlight: false },
-  { id: "support", title: "Support", price: "Hourly", unit: "rate on request", text: "Help with a product that is already live.", cta: "Ask for support", highlight: false },
-] as const;
-
-type Plan = (typeof engagements)[number]["id"];
-
-/** A string is shown as text; true is a tick and false is a dash. */
-export const comparison: { label: string; values: Record<Plan, string | boolean> }[] = [
-  { label: "Time commitment", values: { role: "Full time", project: "Until delivered", parttime: "A few days a week", support: "As needed" } },
-  { label: "Start", values: { role: "15 days notice", project: "Agreed with the plan", parttime: "Agreed on the call", support: "Agreed on the call" } },
-  { label: "Architecture and system design", values: { role: true, project: true, parttime: true, support: false } },
-  { label: "Hands-on back end, web and mobile", values: { role: true, project: true, parttime: true, support: true } },
-  { label: "Written scope and milestones", values: { role: false, project: true, parttime: false, support: false } },
-  { label: "CI/CD and cloud setup", values: { role: true, project: true, parttime: true, support: true } },
-  { label: "Code review and mentoring", values: { role: true, project: false, parttime: true, support: false } },
-  { label: "Team leadership", values: { role: true, project: false, parttime: true, support: false } },
-  { label: "Bug fixing and performance", values: { role: true, project: false, parttime: true, support: true } },
-  { label: "Logging, alerts and runbooks", values: { role: true, project: true, parttime: true, support: true } },
 ];
 
 export const specialties = ["Node.js and NestJS APIs", "Next.js web apps", "React Native apps", "Admin dashboards and CRMs", "Headless CMS", "AWS and DevOps", "Payment integrations", "AI agent workflows"];

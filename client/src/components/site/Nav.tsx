@@ -10,7 +10,7 @@ import { Link } from "wouter";
 
 const ITEMS = [
   ["work", "Work"],
-  ["services", "Pricing"],
+  ["services", "Open to"],
   ["process", "Process"],
   ["about", "About"],
   ["experience", "Experience"],

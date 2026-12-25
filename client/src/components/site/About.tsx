@@ -4,6 +4,7 @@ import { spotlight } from "@/lib/spotlight";
 import { motion } from "framer-motion";
 import { ArrowUpRight, BadgeCheck, Download } from "lucide-react";
 import { useState } from "react";
+import IdCard from "./IdCard";
 import { Reveal, Section } from "./Reveal";
 
 export function ProofBand() {
@@ -40,26 +41,6 @@ const get = [
   ["Modern stack", "TypeScript, NestJS, Next.js, React Native and AWS."],
   ["A stronger team", "Code review and mentoring that raise everyone's work."],
 ];
-
-function IdCard() {
-  const initials = profile.name.split(" ").map((w) => w[0]).join("");
-  const rows = [["Role", profile.title], ["Company", profile.company], ["Based in", "Lahore, UTC+5"], ["Notice", profile.notice]];
-  return (
-    <motion.div whileHover={{ y: -6 }} className="panel mx-auto w-full max-w-sm overflow-hidden">
-      {profile.photo ? (
-        <img src={profile.photo} alt={profile.name} className="aspect-square w-full object-cover" />
-      ) : (
-        <div aria-hidden className="grid aspect-[4/3] place-items-center font-display text-8xl font-semibold text-white" style={{ background: "#122443" }}>{initials}</div>
-      )}
-      <div className="p-5">
-        <p className="font-display text-2xl font-semibold">{profile.name}</p>
-        <dl className="mt-3 divide-y divide-hairline text-[15px]">
-          {rows.map(([k, v]) => <div key={k} className="flex justify-between gap-4 py-2"><dt className="text-muted-foreground">{k}</dt><dd className="font-medium">{v}</dd></div>)}
-        </dl>
-      </div>
-    </motion.div>
-  );
-}
 
 export function About() {
   const [more, setMore] = useState(false);

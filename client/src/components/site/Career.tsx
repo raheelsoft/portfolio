@@ -1,17 +1,14 @@
-import { experience, markets, skillGroups, specialties, steps } from "@/data/portfolio";
+import { experience, markets, profile, skillGroups, specialties, steps } from "@/data/portfolio";
 import { spotlight } from "@/lib/spotlight";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion, useScroll } from "framer-motion";
 import { useRef, useState } from "react";
-import Pricing from "./Pricing";
 import { Reveal, Section } from "./Reveal";
 
 export function Services() {
   return (
-    <Section id="services" title="Pricing and ways to work together" lede="Compare the four options side by side. Every one starts with a short call.">
-      <Pricing />
-
-      <ul className="mt-8 flex flex-wrap gap-2" aria-label="Specialties">
+    <Section id="services" title="Open to full-time remote roles" lede={`Senior or lead work in back end, full-stack and AI engineering, plus selected projects. ${profile.notice} notice.`}>
+      <ul className="flex flex-wrap gap-2" aria-label="Specialties">
         {specialties.map((s) => <li key={s}><a href="#contact" className="block rounded-md border border-hairline px-4 py-2 text-sm font-medium transition-colors hover:border-foreground">{s}</a></li>)}
       </ul>
       <p className="mt-4 text-muted-foreground">Working with teams in {markets.join(", ")}.</p>

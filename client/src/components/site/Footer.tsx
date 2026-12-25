@@ -1,4 +1,4 @@
-import { engagements, markets, profile, socials } from "@/data/portfolio";
+import { markets, profile, socials } from "@/data/portfolio";
 import { whatsappLink } from "@/lib/whatsapp";
 import { ReactNode } from "react";
 
@@ -16,18 +16,15 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 export default function Footer() {
   return (
     <footer className="ink border-t border-hairline pb-24 pt-14">
-      <div className="container grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="container grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="chip inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-success" />{profile.availability}</p>
           <p className="mt-4 max-w-xs text-muted-foreground">{profile.title} in Lahore, building back ends, web and mobile apps and the cloud under them.</p>
           <p className="mt-4 text-sm text-muted-foreground">Working with teams in {markets.join(", ")}.</p>
         </div>
         <Column title="Navigate">
-          {[["work", "Work"], ["services", "Pricing"], ["process", "Process"], ["about", "About"], ["experience", "Experience"], ["contact", "Contact"]].map(([id, label]) => <li key={id}><a href={`/#${id}`}>{label}</a></li>)}
+          {[["work", "Work"], ["services", "Open to"], ["process", "Process"], ["about", "About"], ["experience", "Experience"], ["contact", "Contact"]].map(([id, label]) => <li key={id}><a href={`/#${id}`}>{label}</a></li>)}
           <li><a href="/work">Case studies</a></li>
-        </Column>
-        <Column title="Work together">
-          {engagements.map((e) => <li key={e.title}><a href="/#services">{e.title}</a></li>)}
         </Column>
         <Column title="Contact">
           <li><a href={`mailto:${profile.email}`} className="break-all">{profile.email}</a></li>
