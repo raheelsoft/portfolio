@@ -2,6 +2,7 @@ import { comparison, engagements } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { openWhatsapp } from "@/lib/whatsapp";
 import { Check, Minus } from "lucide-react";
+import { useState } from "react";
 
 type Plan = (typeof engagements)[number];
 
@@ -36,15 +37,19 @@ function Action({ plan }: { plan: Plan }) {
 
 /** Side by side on wide screens; one full column per card on narrow ones. */
 export default function Pricing() {
+  const [over, setOver] = useState<Plan["id"]>();
+  // Marks every cell of a plan's column while the pointer is in it.
+  const column = (id: Plan["id"]) => ({ onMouseEnter: () => setOver(id), "data-over": over === id || undefined });
+
   return (
     <>
-      <table className="hidden w-full table-fixed border-separate border-spacing-0 lg:table">
+      <table onMouseLeave={() => setOver(undefined)} className="hidden w-full table-fixed border-separate border-spacing-0 lg:table">
         <caption className="sr-only">Ways to work together, compared</caption>
         <thead>
           <tr className="align-top">
             <td className="w-[22%]" />
             {engagements.map((p) => (
-              <th key={p.id} scope="col" className={cn("border-x border-t p-5 text-left align-top", p.highlight ? "rounded-t-xl border-x-2 border-t-2 border-signal bg-muted" : "border-transparent")}>
+              <th key={p.id} scope="col" {...column(p.id)} className={cn("border-x border-t p-5 text-left align-top transition-[background-color,box-shadow] data-[over]:bg-signal/15 data-[over]:shadow-[inset_0_4px_0_hsl(var(--signal))]", p.highlight ? "rounded-t-xl border-x-2 border-t-2 border-signal bg-muted" : "border-transparent")}>
                 <Heading plan={p} />
               </th>
             ))}
@@ -55,7 +60,7 @@ export default function Pricing() {
             <tr key={row.label} className="group">
               <th scope="row" className="border-t border-hairline py-4 pr-4 text-left text-[15px] font-medium group-hover:bg-muted">{row.label}</th>
               {engagements.map((p) => (
-                <td key={p.id} className={cn("border-t border-hairline px-5 py-4 text-center group-hover:bg-muted", p.highlight && "border-x-2 border-x-signal bg-muted")}>
+                <td key={p.id} {...column(p.id)} className={cn("border-t border-hairline px-5 py-4 text-center transition-colors group-hover:bg-muted data-[over]:bg-signal/15", p.highlight && "border-x-2 border-x-signal bg-muted")}>
                   <Value value={row.values[p.id]} />
                 </td>
               ))}
@@ -64,7 +69,7 @@ export default function Pricing() {
           <tr>
             <td className="border-t border-hairline" />
             {engagements.map((p) => (
-              <td key={p.id} className={cn("border-t border-hairline p-5", p.highlight && "rounded-b-xl border-x-2 border-b-2 border-signal bg-muted")}>
+              <td key={p.id} {...column(p.id)} className={cn("border-t border-hairline p-5 transition-colors data-[over]:bg-signal/15", p.highlight && "rounded-b-xl border-x-2 border-b-2 border-signal bg-muted")}>
                 <Action plan={p} />
               </td>
             ))}
@@ -74,7 +79,7 @@ export default function Pricing() {
 
       <ul className="grid gap-5 sm:grid-cols-2 lg:hidden">
         {engagements.map((p) => (
-          <li key={p.id} className={cn("panel flex flex-col p-5", p.highlight && "!border-2 !border-signal")}>
+          <li key={p.id} className={cn("panel flex flex-col p-5 transition duration-200 hover:-translate-y-1 hover:border-signal hover:shadow-xl", p.highlight && "!border-2 !border-signal")}>
             <div><Heading plan={p} /></div>
             <dl className="my-5 text-[15px]">
               {comparison.map((row) => (
