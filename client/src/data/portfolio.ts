@@ -446,6 +446,7 @@ export const education = [
 export const faqs = [
   { q: "Do you work remotely?", a: "Yes. I have worked remotely with clients in Europe, North America and the Gulf." },
   { q: "Which hours can you overlap?", a: "A full working day in any time zone. I am in Lahore, UTC+5." },
+  { q: "Would you relocate?", a: "Only if the role requires it, with visa sponsorship." },
   { q: "When can you start?", a: "My notice period for a full-time role is 15 days." },
   { q: "What roles are you looking for?", a: "Senior or lead roles in back end, full-stack and AI engineering." },
   { q: "How does a piece of work start?", a: "With a call. After that you get a written plan with scope, architecture, risks and milestones." },
