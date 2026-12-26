@@ -54,7 +54,7 @@ export function About() {
               <p>I started on Android in 2019, moved through React into full-stack work, and have led cross-functional teams since 2022.</p>
               {more && (
                 <div className="md:col-span-2">
-                  <p>Today I own architecture and technical direction at {profile.company}: service design, AWS infrastructure, delivery pipelines and security. I work with teams in English, with a full working day of overlap with Europe.</p>
+                  <p>Today I own architecture and technical direction at {profile.company}: service design, AWS infrastructure, delivery pipelines and security. I work with teams in English, with a full working day of overlap in any time zone.</p>
                   <p className="mt-6 font-semibold text-foreground">Articles</p>
                   <ul className="mt-2 space-y-2 text-base">
                     {writing.map((title) => <li key={title}><a href={socials[2].href} target="_blank" rel="noopener noreferrer" className="hover:text-foreground hover:underline">{title}</a></li>)}
