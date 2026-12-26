@@ -30,9 +30,10 @@ export default function CaseStudy() {
         <a href="/#work" className="text-link">Back to all work</a>
         <article className="mt-8 grid gap-12 lg:grid-cols-[1.7fr_1fr]">
           <Reveal>
-            <p className="text-muted-foreground">{project.domain}, {project.period}</p>
+            <p className="text-muted-foreground">{[project.domain, project.period].filter(Boolean).join(", ")}</p>
             <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{project.title}</h1>
             <p className="mt-4 max-w-2xl text-xl text-muted-foreground">{project.summary}</p>
+            {project.link && <p className="mt-4"><a href={project.link} target="_blank" rel="noreferrer" className="text-link">Visit the live site</a></p>}
             {project.problem && <><h2 className="mt-10 text-2xl font-bold">The problem</h2><p className="mt-2 max-w-2xl text-lg">{project.problem}</p></>}
             {project.role && <><h2 className="mt-10 text-2xl font-bold">My role</h2><p className="mt-2 text-lg">{project.role}</p></>}
             <h2 className="mt-10 text-2xl font-bold">What was done</h2>

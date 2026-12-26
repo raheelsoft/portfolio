@@ -113,6 +113,7 @@ export interface Project {
   slug: string;
   title: string;
   domain: string;
+  /** Leave empty when there are no dates to show. */
   period: string;
   featured?: boolean;
   /** Colour of this project's artwork, as a hue from 0 to 360. */
@@ -127,6 +128,8 @@ export interface Project {
   problem?: string;
   outcome?: string;
   result?: string;
+  /** Public address of the running product. */
+  link?: string;
   stack: string[];
 }
 
@@ -213,6 +216,38 @@ export const projects: Project[] = [
       "Put every paid AI call under one monthly spending cap, with tenant keys stored encrypted.",
     ],
     stack: ["TypeScript", "NestJS", "PostgreSQL", "Drizzle ORM", "Zod", "Next.js", "React", "Vitest", "Playwright", "Docker", "AWS EC2"],
+  },
+  {
+    slug: "discovery-town",
+    hue: 100,
+    title: "Discovery Town Booking Platform",
+    domain: "Booking and events",
+    period: "",
+    tags: ["Web", "Dashboard", "API"],
+    summary: "A booking platform for a family play venue: play, class and event bookings, event packages, memberships and waivers, plus café, shop, gift and rental sales.",
+    flow: ["Customer", "Booking", "Payment", "Admin"],
+    work: [
+      "Worked on the NestJS API and the Next.js customer and admin app.",
+      "Worked with role-based permissions and multi-tenant data.",
+    ],
+    link: "https://app.discoverytown.com",
+    stack: ["NestJS", "Prisma", "PostgreSQL", "Redis", "Socket.IO", "Next.js", "Redux Toolkit", "Stripe", "AWS S3", "SES"],
+  },
+  {
+    slug: "maas-ubuntu",
+    hue: 12,
+    title: "MaaS Ubuntu Server Provisioning",
+    domain: "DevOps",
+    period: "",
+    tags: ["DevOps", "Web", "API"],
+    summary: "A web platform that bootstraps a new server and installs an operating system and applications on it, similar to launching an AWS EC2 instance.",
+    flow: ["Order", "Payment", "Queue", "MAAS", "Server"],
+    work: [
+      "Built around server tiers, orders and payments.",
+      "Provisioning jobs run with retries, and servers can be restarted and reinstalled.",
+      "Role-based access, encrypted credentials and audit logging.",
+    ],
+    stack: ["NestJS", "Prisma", "PostgreSQL", "Redis", "Canonical MAAS", "Next.js"],
   },
   {
     slug: "ticket-to-release",

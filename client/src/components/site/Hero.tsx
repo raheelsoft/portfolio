@@ -112,7 +112,7 @@ export function Proof({ onPick }: { onPick: (tag: Tag) => void }) {
               {projects.map((p) => (
                 <li key={p.slug} className="flex items-baseline gap-3 whitespace-nowrap pr-8 font-display text-lg font-semibold">
                   {p.title}
-                  <span className="font-sans text-sm font-normal text-muted-foreground">{p.period}</span>
+                  {p.period && <span className="font-sans text-sm font-normal text-muted-foreground">{p.period}</span>}
                   <span className="ml-5 h-1.5 w-1.5 self-center rounded-full bg-signal" />
                 </li>
               ))}

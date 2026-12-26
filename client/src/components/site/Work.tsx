@@ -25,7 +25,7 @@ function Featured({ project, flip }: { project: Project; flip: boolean }) {
           <div className={devicesBox}>{screens && <Devices {...screens} />}</div>
         </div>
         <div>
-          <p className="text-muted-foreground">{project.domain}, {project.period}</p>
+          <p className="text-muted-foreground">{[project.domain, project.period].filter(Boolean).join(", ")}</p>
           <h3 className="mt-2 text-3xl font-semibold leading-tight sm:text-4xl">{project.title}</h3>
           <p className="mt-4 text-lg text-muted-foreground">{project.summary} {project.work[0]}</p>
           <div className="mt-6 border-t border-hairline pt-5">
@@ -50,7 +50,7 @@ export function ProjectCard({ p }: { p: Project }) {
         {p.flow.map((step) => <span key={step} className="rounded border border-hairline bg-surface px-2 py-1 text-xs font-semibold">{step}</span>)}
       </span>
       <span className="flex flex-1 flex-col p-6">
-        <span className="text-sm tabular-nums text-muted-foreground">{p.domain}, {p.period}</span>
+        <span className="text-sm tabular-nums text-muted-foreground">{[p.domain, p.period].filter(Boolean).join(", ")}</span>
         <span className="mt-2 font-display text-xl font-semibold group-hover:text-primary">{p.title}</span>
         {p.role && <span className="text-sm font-medium">{p.role}</span>}
         <span className="mt-2 text-[15px] text-muted-foreground">{p.summary}</span>
