@@ -12,7 +12,7 @@ export const profile = {
   whatsapp: "923120462986",
   availability: "Open to remote senior and lead roles",
   notice: "15 days",
-  hours: "Full overlap with Europe, mornings with US Eastern",
+  hours: "Full working-day overlap in any time zone",
   resumeUrl: "/Raheel-Butt-CV.pdf",
   /** Files in client/public. */
   photo: "/raheel.jpg",
@@ -445,7 +445,7 @@ export const education = [
 
 export const faqs = [
   { q: "Do you work remotely?", a: "Yes. I have worked remotely with clients in Europe, North America and the Gulf." },
-  { q: "Which hours can you overlap?", a: "A full working day with Europe and the mornings with US Eastern. I am in Lahore, UTC+5." },
+  { q: "Which hours can you overlap?", a: "A full working day in any time zone. I am in Lahore, UTC+5." },
   { q: "When can you start?", a: "My notice period for a full-time role is 15 days." },
   { q: "What roles are you looking for?", a: "Senior or lead roles in back end, full-stack and AI engineering." },
   { q: "How does a piece of work start?", a: "With a call. After that you get a written plan with scope, architecture, risks and milestones." },
