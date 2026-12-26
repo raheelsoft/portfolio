@@ -47,7 +47,7 @@ export const lenses: Lens[] = [
       { name: "React apps", note: "React and Next.js on the web, React Native on mobile." },
       { name: "REST API", note: "Schemas and APIs designed around how the data is used." },
       { name: "NestJS service", note: "Typed modules with role-based access and audit logging." },
-      { name: "BullMQ", note: "Background jobs queued on BullMQ and Redis." },
+      { name: "Job queue", note: "Background jobs on Redis-backed queues." },
       { name: "Workers", note: "Slow work runs off the request path and retries safely." },
       { name: "PostgreSQL", note: "Relational models with Prisma or TypeORM." },
     ],
@@ -93,7 +93,7 @@ export const metrics = [
 
 export const stackTicker = [
   "TypeScript", "Node.js", "NestJS", "React", "Next.js", "React Native", "PostgreSQL",
-  "MongoDB", "Redis", "BullMQ", "Kafka", "AWS Lambda", "SQS", "Terraform", "Docker",
+  "MongoDB", "Redis", "Async workflows", "Kafka", "AWS Lambda", "SQS", "Terraform", "Docker",
   "GitHub Actions", "Stripe", "Strapi", "GraphQL", "Claude Code",
 ];
 
@@ -172,7 +172,7 @@ export const projects: Project[] = [
       "Security hardening with refresh-token rotation and an office IP policy.",
       "A Next.js web admin, a REST API for the mobile app and the delivery pipeline on AWS.",
     ],
-    stack: ["NestJS", "Prisma", "PostgreSQL", "BullMQ", "Redis", "Firebase", "Next.js", "AWS CodePipeline"],
+    stack: ["NestJS", "Prisma", "PostgreSQL", "Queues", "Redis", "Firebase", "Next.js", "AWS CodePipeline"],
   },
   {
     slug: "hospital-operations",
@@ -397,7 +397,7 @@ export const experience = [
 ];
 
 export const skillGroups = [
-  { name: "Languages and back end", skills: ["TypeScript", "JavaScript", "Node.js", "NestJS", "Express.js", "REST", "GraphQL", "Prisma", "TypeORM", "Kafka", "BullMQ", "Event-driven design", "Strapi"] },
+  { name: "Languages and back end", skills: ["TypeScript", "JavaScript", "Node.js", "NestJS", "Express.js", "REST", "GraphQL", "Prisma", "TypeORM", "Kafka", "Queues and async workflows", "Event-driven design", "Strapi"] },
   { name: "Front end and mobile", skills: ["React", "Next.js", "React Native", "Redux", "React Query", "Tailwind CSS", "HTML", "CSS"] },
   { name: "Data", skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Firebase", "Supabase"] },
   { name: "Cloud and DevOps", skills: ["AWS Lambda", "SQS", "SNS", "EC2", "RDS", "S3", "SSM", "CloudWatch", "CodePipeline", "Docker", "Terraform", "GitHub Actions", "Jenkins", "Nginx", "Cloudflare"] },
